@@ -131,8 +131,8 @@
                   autocomplete="tel"
                   required
                 >
-                <span class="form-hint">Accepted formats: 03XX-XXXXXXX, 03XXXXXXXXX, or +923XXXXXXXXX</span>
-                <span class="form-error" data-error-for="phone" aria-live="polite"></span>
+                <span id="phone-hint" class="form-hint">Accepted formats: 03XX-XXXXXXX, 03XXXXXXXXX, or +923XXXXXXXXX</span>
+                <span class="form-error" id="error-phone" data-error-for="phone" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
@@ -203,7 +203,7 @@
             </section>
 
             <!-- 2. Delivery Method Cards -->
-            <fieldset class="checkout-card choice-fieldset">
+            <fieldset class="checkout-card choice-fieldset" data-choice-fieldset="deliveryMethod">
               <legend class="checkout-card-title">2. Delivery Method</legend>
 
               <div class="choice-grid">
@@ -233,7 +233,7 @@
             </fieldset>
 
             <!-- 3. Demo Payment Method Selection -->
-            <fieldset class="checkout-card choice-fieldset">
+            <fieldset class="checkout-card choice-fieldset" data-choice-fieldset="paymentMethod">
               <legend class="checkout-card-title">3. Demo Payment Method</legend>
 
               <div class="demo-notice" role="note">

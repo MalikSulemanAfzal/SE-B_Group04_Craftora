@@ -67,11 +67,12 @@
         <div id="confirmation-empty-state" class="confirmation-empty empty-state" role="status" aria-live="polite" hidden>
           <div class="empty-icon" aria-hidden="true">&#128230;</div>
           <h2>No Demo Order Found</h2>
-          <p>
+          <p id="confirmation-empty-message">
             We couldn&rsquo;t find a saved order receipt in this browser. Place a demo order
             through checkout or browse our handcrafted Pakistani collection.
           </p>
           <div class="empty-actions">
+            <a id="conf-return-checkout-btn" href="checkout.html" class="btn btn-accent" hidden>Return to Checkout</a>
             <a href="marketplace.html" class="btn btn-primary">Continue Shopping</a>
             <a href="order-history.html" class="btn btn-outline">View Order History</a>
           </div>

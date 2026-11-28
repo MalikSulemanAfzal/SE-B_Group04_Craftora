@@ -54,6 +54,24 @@
     return data;
   }
 
+  function clearFieldError(formEl, field) {
+    if (!formEl || !field) return;
+    const input = formEl.elements[field];
+    if (input) {
+      if (input.classList) {
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+      } else if (typeof input.length === "number") {
+        Array.from(input).forEach((radio) => radio.removeAttribute("aria-invalid"));
+      }
+    }
+    const fieldset = formEl.querySelector(`[data-choice-fieldset="${field}"]`);
+    if (fieldset) fieldset.classList.remove("has-error");
+
+    const errorEl = formEl.querySelector(`[data-error-for="${field}"]`);
+    if (errorEl) errorEl.textContent = "";
+  }
+
   function clearFormErrors(formEl, alertEl) {
     if (alertEl) {
       alertEl.hidden = true;
@@ -63,6 +81,13 @@
 
     formEl.querySelectorAll(".form-control.is-invalid").forEach((el) => {
       el.classList.remove("is-invalid");
+      el.removeAttribute("aria-invalid");
+    });
+    formEl.querySelectorAll(".choice-fieldset.has-error").forEach((el) => {
+      el.classList.remove("has-error");
+    });
+    formEl.querySelectorAll('[aria-invalid="true"]').forEach((el) => {
+      el.removeAttribute("aria-invalid");
     });
     formEl.querySelectorAll(".form-error").forEach((el) => {
       el.textContent = "";
@@ -70,16 +95,24 @@
   }
 
   function applyFormErrors(formEl, alertEl, errors, summaryMessage) {
-    let firstInvalidInput = null;
+    let firstInvalidTarget = null;
 
     Object.entries(errors).forEach(([field, message]) => {
       const input = formEl.elements[field];
       const errorEl = formEl.querySelector(`[data-error-for="${field}"]`);
+      const fieldset = formEl.querySelector(`[data-choice-fieldset="${field}"]`);
 
       if (input && input.classList) {
         input.classList.add("is-invalid");
-        if (!firstInvalidInput) firstInvalidInput = input;
+        input.setAttribute("aria-invalid", "true");
+        if (!firstInvalidTarget) firstInvalidTarget = input;
+      } else if (input && typeof input.length === "number" && input[0]) {
+        // Handle RadioNodeList groups (deliveryMethod, paymentMethod)
+        Array.from(input).forEach((radio) => radio.setAttribute("aria-invalid", "true"));
+        if (fieldset) fieldset.classList.add("has-error");
+        if (!firstInvalidTarget) firstInvalidTarget = input[0];
       }
+
       if (errorEl) {
         errorEl.textContent = message;
       }
@@ -92,19 +125,72 @@
       alertEl.hidden = false;
     }
 
-    if (firstInvalidInput && typeof firstInvalidInput.focus === "function") {
-      firstInvalidInput.focus();
+    if (firstInvalidTarget && typeof firstInvalidTarget.focus === "function") {
+      firstInvalidTarget.focus();
     }
   }
 
-  function bindFieldErrorClearOnInput(formEl) {
-    formEl.addEventListener("input", (event) => {
+  function validateMember4FormFields(formData, options = {}) {
+    const baseResult = Utils.validateCheckoutForm(formData);
+    const errors = { ...baseResult.errors };
+
+    if (!errors.fullName && String(formData.fullName || "").trim().length < 3) {
+      errors.fullName = "Please enter your full name (at least 3 characters).";
+    }
+
+    if (errors.phone) {
+      errors.phone = String(formData.phone || "").trim()
+        ? "Enter a valid Pakistani mobile number starting with 03 or +923 (e.g. 0300-1234567)."
+        : "Pakistani mobile number is required.";
+    }
+
+    if (!errors.address && String(formData.address || "").trim().length < 8) {
+      errors.address = "Please enter a complete delivery street address (at least 8 characters).";
+    }
+
+    const cityValue = String(formData.city || "").trim();
+    if (!errors.city && (cityValue.length < 2 || /^\d+$/.test(cityValue))) {
+      errors.city = "Please enter a valid Pakistani city name.";
+    }
+
+    if (options.requireDeliveryMethod && !DELIVERY_LABELS[options.deliveryMethod]) {
+      errors.deliveryMethod = "Please choose a delivery method (Standard or Express).";
+    }
+
+    if (options.requirePaymentMethod && !PAYMENT_LABELS[options.paymentMethod]) {
+      errors.paymentMethod = "Please select a demo payment method.";
+    }
+
+    return {
+      valid: Object.keys(errors).length === 0,
+      errors
+    };
+  }
+
+  function bindFieldErrorClearOnInput(formEl, validationOptions = {}) {
+    const handleClear = (event) => {
       const target = event.target;
-      if (!target.name) return;
-      target.classList.remove("is-invalid");
-      const errorEl = formEl.querySelector(`[data-error-for="${target.name}"]`);
-      if (errorEl) errorEl.textContent = "";
-    });
+      if (!target || !target.name) return;
+      clearFieldError(formEl, target.name);
+    };
+
+    formEl.addEventListener("input", handleClear);
+    formEl.addEventListener("change", handleClear);
+
+    // Polite blur-time validation for contact/address fields
+    formEl.addEventListener(
+      "blur",
+      (event) => {
+        const target = event.target;
+        if (!target || !target.name || !PROFILE_FIELDS.includes(target.name)) return;
+        const formData = readProfileForm(formEl);
+        const result = validateMember4FormFields(formData, validationOptions);
+        if (result.errors[target.name]) {
+          applyFormErrors(formEl, null, { [target.name]: result.errors[target.name] }, "");
+        }
+      },
+      true
+    );
   }
 
   // Fallback image matches components.js style for consistent presentation
@@ -390,21 +476,17 @@
         return;
       }
 
-      // 1) Validate form fields
+      // 1) Validate form fields, delivery method, and demo payment selection
       const formData = readProfileForm(formEl);
-
-      const validation = Utils.validateCheckoutForm(formData);
       const deliveryMethod = getSelectedRadioValue("deliveryMethod", "");
       const paymentMethod = getSelectedRadioValue("paymentMethod", "");
 
-      if (!DELIVERY_LABELS[deliveryMethod]) {
-        validation.valid = false;
-        validation.errors.deliveryMethod = "Please choose a delivery method.";
-      }
-      if (!PAYMENT_LABELS[paymentMethod]) {
-        validation.valid = false;
-        validation.errors.paymentMethod = "Please choose a demo payment method.";
-      }
+      const validation = validateMember4FormFields(formData, {
+        requireDeliveryMethod: true,
+        deliveryMethod,
+        requirePaymentMethod: true,
+        paymentMethod
+      });
 
       if (!validation.valid) {
         showFieldErrors(validation.errors);
@@ -530,21 +612,26 @@
   }
 
   function resolveConfirmationOrder() {
+    if (!Storage) return null;
     const params = new URLSearchParams(root.location ? root.location.search : "");
     const requestedId = params.get("orderId");
 
     if (requestedId) {
-      return Storage.getOrderById(requestedId);
+      const match = Storage.getOrderById(requestedId);
+      return match && typeof match === "object" ? match : null;
     }
 
     const lastOrderId = Storage.getLastOrderId();
     if (lastOrderId) {
       const byLastId = Storage.getOrderById(lastOrderId);
-      if (byLastId) return byLastId;
+      if (byLastId && typeof byLastId === "object") return byLastId;
     }
 
     const orders = Storage.getOrders();
-    return orders.length ? orders[0] : null;
+    if (Array.isArray(orders) && orders.length && orders[0] && typeof orders[0] === "object") {
+      return orders[0];
+    }
+    return null;
   }
 
   function initOrderConfirmationPage() {
@@ -556,6 +643,20 @@
     if (!order) {
       emptyStateEl.hidden = false;
       contentEl.hidden = true;
+
+      const emptyMsgEl = document.querySelector("#confirmation-empty-message");
+      const returnCheckoutBtn = document.querySelector("#conf-return-checkout-btn");
+      const cartCount = Storage ? Number(Storage.getCartCount()) || 0 : 0;
+
+      if (cartCount > 0) {
+        if (emptyMsgEl) {
+          emptyMsgEl.textContent =
+            "You haven't placed a demo order yet, and you have items waiting in your cart. Complete checkout to generate your demo receipt.";
+        }
+        if (returnCheckoutBtn) returnCheckoutBtn.hidden = false;
+      } else if (returnCheckoutBtn) {
+        returnCheckoutBtn.hidden = true;
+      }
       return;
     }
 
@@ -563,75 +664,109 @@
     contentEl.hidden = false;
 
     const base = Utils.getBasePath();
-    const customer = order.customer || {};
-    const pricing = order.pricing || {};
-    const items = Array.isArray(order.items) ? order.items : [];
+    const customer = order.customer && typeof order.customer === "object" ? order.customer : {};
+    const pricing = order.pricing && typeof order.pricing === "object" ? order.pricing : {};
+    const items = Array.isArray(order.items)
+      ? order.items.filter((item) => item && typeof item === "object")
+      : [];
 
-    // Order metadata
-    document.querySelector("#conf-order-id").textContent = order.id || "—";
-    document.querySelector("#conf-order-date").textContent = formatOrderDateTime(order.createdAt);
-    document.querySelector("#conf-order-status").textContent = order.status || "Confirmed (Demo)";
+    // Order metadata & reference
+    setElementText("#conf-order-id", order.id || "Demo Reference Unavailable");
+    setElementText(
+      "#conf-order-date",
+      order.createdAt ? formatOrderDateTime(order.createdAt) : "Date unavailable"
+    );
+    setElementText("#conf-order-status", order.status || "Confirmed (Demo)");
 
-    // Purchased items list
+    // Purchased items list (with artisan, category, region, unit price, qty, and line total)
     const itemsEl = document.querySelector("#conf-items");
-    itemsEl.innerHTML = items
-      .map((item) => {
-        const product = Data ? Data.getProductById(item.productId) : null;
-        const category = item.category || (product ? product.category : "Craft");
-        const imgPath = item.image || (product ? product.image : "");
-        const fallbackURI = getItemThumbFallback(category);
-        const qty = Number(item.quantity) || 1;
-        const unitPrice = Number(item.unitPrice) || (product ? product.price : 0);
-        const lineTotal = Number(item.lineTotal) || unitPrice * qty;
-
-        return `
-          <li class="summary-item">
-            <img
-              src="${Utils.escapeHTML(base + imgPath)}"
-              alt="${Utils.escapeHTML(item.title || "Handcrafted item")}"
-              class="summary-item-thumb"
-              data-fallback="${Utils.escapeHTML(fallbackURI)}"
-              onerror="this.onerror=null;this.src=this.dataset.fallback;"
-            >
-            <div class="summary-item-info">
-              <p class="summary-item-title">${Utils.escapeHTML(item.title || "Handcrafted Item")}</p>
-              <p class="summary-item-meta">
-                ${Utils.escapeHTML(Utils.formatPKR(unitPrice))} &times; ${Utils.escapeHTML(qty)}
-                ${item.region ? ` &bull; ${Utils.escapeHTML(item.region)}` : ""}
-              </p>
-            </div>
-            <span class="summary-item-total">${Utils.escapeHTML(Utils.formatPKR(lineTotal))}</span>
+    if (itemsEl) {
+      if (!items.length) {
+        itemsEl.innerHTML = `
+          <li class="dashboard-empty-box">
+            No itemized products were recorded for this demo order.
           </li>
         `;
-      })
-      .join("");
+      } else {
+        itemsEl.innerHTML = items
+          .map((item) => {
+            const product = Data ? Data.getProductById(item.productId) : null;
+            const artisanId = item.artisanId || (product ? product.artisanId : "");
+            const artisan = Data && artisanId ? Data.getArtisanById(artisanId) : null;
+            const category = item.category || (product ? product.category : "Craft");
+            const region = item.region || (product ? product.region : "");
+            const imgPath = item.image || (product ? product.image : "");
+            const fallbackURI = getItemThumbFallback(category);
+            const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+            const unitPrice = Number(item.unitPrice) || (product ? product.price : 0);
+            const lineTotal = Number(item.lineTotal) || unitPrice * qty;
+
+            const metaDetails = [
+              `${Utils.formatPKR(unitPrice)} × ${qty}`,
+              category,
+              region,
+              artisan ? `By ${artisan.name}` : ""
+            ]
+              .filter(Boolean)
+              .join(" • ");
+
+            return `
+              <li class="summary-item">
+                <img
+                  src="${Utils.escapeHTML(base + imgPath)}"
+                  alt="${Utils.escapeHTML(item.title || "Handcrafted item")}"
+                  class="summary-item-thumb"
+                  data-fallback="${Utils.escapeHTML(fallbackURI)}"
+                  onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                >
+                <div class="summary-item-info">
+                  <p class="summary-item-title">${Utils.escapeHTML(item.title || (product ? product.title : "Handcrafted Item"))}</p>
+                  <p class="summary-item-meta">${Utils.escapeHTML(metaDetails)}</p>
+                </div>
+                <span class="summary-item-total">${Utils.escapeHTML(Utils.formatPKR(lineTotal))}</span>
+              </li>
+            `;
+          })
+          .join("");
+      }
+    }
 
     // Pricing breakdown
+    const computedSubtotal = items.reduce((sum, item) => {
+      const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+      const unitPrice = Number(item.unitPrice) || 0;
+      return sum + (Number(item.lineTotal) || unitPrice * qty);
+    }, 0);
     const itemCount =
-      pricing.itemCount || items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
-    const subtotal = Number(pricing.subtotal) || 0;
+      Number(pricing.itemCount) ||
+      items.reduce((sum, item) => sum + Math.max(1, Math.floor(Number(item.quantity) || 1)), 0);
+    const subtotal = pricing.subtotal !== undefined ? Number(pricing.subtotal) || 0 : computedSubtotal;
     const discount = Number(pricing.discount) || 0;
     const shipping = Number(pricing.shipping) || 0;
-    const total = Number(pricing.total) || Math.max(0, subtotal - discount) + shipping;
+    const total =
+      pricing.total !== undefined
+        ? Number(pricing.total) || 0
+        : Math.max(0, subtotal - discount) + shipping;
     const deliveryLabel =
       order.deliveryMethodLabel || DELIVERY_LABELS[order.deliveryMethod] || "Standard";
 
-    document.querySelector("#conf-item-count").textContent = String(itemCount);
-    document.querySelector("#conf-subtotal").textContent = Utils.formatPKR(subtotal);
+    setElementText("#conf-item-count", itemCount);
+    setElementText("#conf-subtotal", Utils.formatPKR(subtotal));
 
     const discountRow = document.querySelector("#conf-discount-row");
-    if (discount > 0) {
-      discountRow.hidden = false;
-      document.querySelector("#conf-promo-code").textContent = order.promoCode || "CRAFT10";
-      document.querySelector("#conf-discount").textContent = `- ${Utils.formatPKR(discount)}`;
-    } else {
-      discountRow.hidden = true;
+    if (discountRow) {
+      if (discount > 0) {
+        discountRow.hidden = false;
+        setElementText("#conf-promo-code", order.promoCode || "CRAFT10");
+        setElementText("#conf-discount", `- ${Utils.formatPKR(discount)}`);
+      } else {
+        discountRow.hidden = true;
+      }
     }
 
-    document.querySelector("#conf-delivery-label").textContent = deliveryLabel;
-    document.querySelector("#conf-shipping").textContent =
-      shipping === 0 ? "Free" : Utils.formatPKR(shipping);
-    document.querySelector("#conf-total").textContent = Utils.formatPKR(total);
+    setElementText("#conf-delivery-label", deliveryLabel);
+    setElementText("#conf-shipping", shipping === 0 ? "Free" : Utils.formatPKR(shipping));
+    setElementText("#conf-total", Utils.formatPKR(total));
 
     // Customer contact & delivery address details
     const fullAddress = [
@@ -644,34 +779,36 @@
       .join(", ");
 
     const customerDetailsEl = document.querySelector("#conf-customer-details");
-    customerDetailsEl.innerHTML = `
-      <div class="detail-row">
-        <dt>Full Name</dt>
-        <dd>${Utils.escapeHTML(customer.fullName || "—")}</dd>
-      </div>
-      <div class="detail-row">
-        <dt>Email</dt>
-        <dd>${Utils.escapeHTML(customer.email || "—")}</dd>
-      </div>
-      <div class="detail-row">
-        <dt>Mobile</dt>
-        <dd>${Utils.escapeHTML(customer.phone || "—")}</dd>
-      </div>
-      <div class="detail-row">
-        <dt>Delivery Address</dt>
-        <dd>${Utils.escapeHTML(fullAddress || "—")}</dd>
-      </div>
-      <div class="detail-row">
-        <dt>Delivery Method</dt>
-        <dd>${Utils.escapeHTML(deliveryLabel)} Delivery</dd>
-      </div>
-    `;
+    if (customerDetailsEl) {
+      customerDetailsEl.innerHTML = `
+        <div class="detail-row">
+          <dt>Full Name</dt>
+          <dd>${Utils.escapeHTML(customer.fullName || "—")}</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Email</dt>
+          <dd>${Utils.escapeHTML(customer.email || "—")}</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Mobile</dt>
+          <dd>${Utils.escapeHTML(customer.phone || "—")}</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Delivery Address</dt>
+          <dd>${Utils.escapeHTML(fullAddress || "—")}</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Delivery Method</dt>
+          <dd>${Utils.escapeHTML(deliveryLabel)} Delivery</dd>
+        </div>
+      `;
+    }
 
     // Demo payment method label
     const paymentLabel =
       order.paymentMethodLabel || PAYMENT_LABELS[order.paymentMethod] || "Demo Payment";
-    document.querySelector("#conf-payment-method").textContent = paymentLabel;
-    document.querySelector("#conf-payment-total").textContent = Utils.formatPKR(total);
+    setElementText("#conf-payment-method", paymentLabel);
+    setElementText("#conf-payment-total", Utils.formatPKR(total));
   }
 
   /* --- Customer Dashboard Page Controller --- */
@@ -875,7 +1012,7 @@
       clearFormErrors(profileForm, profileFeedbackEl);
 
       const formData = readProfileForm(profileForm);
-      const validation = Utils.validateCheckoutForm(formData);
+      const validation = validateMember4FormFields(formData);
 
       if (!validation.valid) {
         applyFormErrors(
