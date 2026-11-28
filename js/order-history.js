@@ -70,7 +70,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!ordersGrid || !orderCountEl) return;
 
-  let activeFilter = "all";
+  const FILTER_STORAGE_KEY = "craftora_order_history_filter";
+  const VALID_FILTERS = new Set(["all", "pending", "delivered"]);
+
+  function getSavedFilter() {
+    try {
+      const saved = window.sessionStorage.getItem(FILTER_STORAGE_KEY);
+      if (saved && VALID_FILTERS.has(saved)) {
+        return saved;
+      }
+    } catch {
+      // Fall back to default filter when sessionStorage is unavailable.
+    }
+    return "all";
+  }
+
+  function saveFilter(filter) {
+    try {
+      window.sessionStorage.setItem(FILTER_STORAGE_KEY, filter);
+    } catch {
+      // Ignore storage errors so filtering still works without persistence.
+    }
+  }
+
+  let activeFilter = getSavedFilter();
 
   function formatRupees(amount) {
     return `Rs. ${amount.toLocaleString("en-PK")}`;
@@ -196,8 +219,11 @@ document.addEventListener("DOMContentLoaded", () => {
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const nextFilter = button.getAttribute("data-filter");
-      if (!nextFilter || nextFilter === activeFilter) return;
+      if (!nextFilter || !VALID_FILTERS.has(nextFilter) || nextFilter === activeFilter) {
+        return;
+      }
       activeFilter = nextFilter;
+      saveFilter(activeFilter);
       render();
     });
   });
