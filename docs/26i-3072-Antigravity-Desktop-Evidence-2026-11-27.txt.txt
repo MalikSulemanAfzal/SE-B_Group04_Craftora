@@ -1,0 +1,8 @@
+Project: Craftora
+GitHub branch: i263072
+Tool used: Antigravity Desktop
+Session date: 27 November 2026
+Conversation: Build Craftora Order History Page
+Pages: Order History, Artisan Registration, Artisan Dashboard
+Conversation ID:8b4ee5a5-875a-4e7b-b5ad-4673a169f963
+Conversion Name:Build Craftora Order History Page
