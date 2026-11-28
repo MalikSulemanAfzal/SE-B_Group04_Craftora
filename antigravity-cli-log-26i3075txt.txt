@@ -1,0 +1,10 @@
+Update pages/categories.html (and css/member-2-pages.css if needed) by adding a concise "Craft Heritage Note" callout banner right above the Artisan Discovery CTA section highlighting how Craftora connects buyers directly with traditional Pakistani artisans across Sindh and Punjab. Keep the existing #24483F dark green and warm ivory theme, Playfair Display / DM Sans typography, and responsive mobile layout intact. Do not modify index.html or any shared CSS/JS files, and do not commit or push.Added the Craft Heritage Note callout banner right above the Artisan Discovery CTA section in pages/categories.html and styled it in css/member-2-pages.css, without modifying index.html or any shared CSS/JS files.
+
+Files Changed
+
+Verified via git status --short (no commit or push performed):
+
+pages/categories.html — Added <section class="craft-heritage-section"> containing the .craft-heritage-banner callout (Sindh & Punjab badge, Craft Heritage Note heading, and concise copy explaining Craftora's direct connection between buyers and traditional Pakistani artisans across Sindh and Punjab) immediately above <!-- Artisan Discovery CTA -->.
+css/member-2-pages.css — Styled .craft-heritage-section and .craft-heritage-banner using the existing #24483F dark green border accent, warm surface/beige tokens, Playfair Display / DM Sans typography, adjusted .artisan-cta-section top padding, and added mobile stacking under @media (max-width: 768px).
+How to Preview in Chrome
+Open file:///C:/Users/itsda/Documents/GitHub/SE-B_Group04_Craftora/pages/categories.html directly in Chrome (or open via VS Code Live Server) and scroll to the callout banner above Discover Our Artisans, checking mobile stacking with DevTools (F12 → Ctrl+Shift+M).
