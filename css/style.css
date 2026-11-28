@@ -30,6 +30,11 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.6;
@@ -38,16 +43,32 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  line-height: 1.22;
+  font-weight: 700;
 }
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
 ul {
@@ -86,9 +107,10 @@ textarea:focus-visible {
 
 /* Reusable centered container */
 .container {
-  width: 90%;
+  width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
+  padding-inline: 1.25rem;
 }
 
 /* 3. Shared Header & Navigation */
@@ -104,41 +126,51 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  padding: 1rem 0;
   gap: 1rem;
+  padding: 0.9rem 0;
 }
 
 .brand-logo {
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--color-accent);
   letter-spacing: 0.4px;
 }
 
-.nav-toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 0.35rem 0.65rem;
-  font-size: 1.25rem;
-  color: var(--color-text);
-  cursor: pointer;
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: var(--color-primary);
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.site-nav {
+  margin-inline: auto;
 }
 
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.65rem;
 }
 
 .nav-link {
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--color-text);
   padding: 0.25rem 0;
   border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color var(--transition), border-color var(--transition);
+  white-space: nowrap;
 }
 
 .nav-link:hover,
@@ -198,8 +230,9 @@ textarea:focus-visible {
   text-align: center;
 }
 
-.hero-content {
-  max-width: 700px;
+.icon-counter-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-beige);
 }
 
 .hero h1 {
@@ -210,10 +243,19 @@ textarea:focus-visible {
   color: var(--color-text);
 }
 
-.hero p {
-  color: var(--color-muted);
-  font-size: 1.05rem;
-  margin-bottom: 1.75rem;
+.counter-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .features {
@@ -228,13 +270,27 @@ textarea:focus-visible {
   color: var(--color-text);
 }
 
-.card-grid {
+.product-rating {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-warning);
+}
+
+.product-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+}
+
+/* 7. Shared Artisan Cards */
+.artisans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
-.card {
+.artisan-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -246,7 +302,14 @@ textarea:focus-visible {
   color: var(--color-accent);
 }
 
-.card p {
+.artisan-craft {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.artisan-location {
+  font-size: 0.83rem;
   color: var(--color-muted);
 }
 
@@ -258,12 +321,45 @@ textarea:focus-visible {
   margin-top: auto;
 }
 
-.footer-inner {
+.artisan-meta-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.84rem;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* 8. Quick View Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(37, 42, 39, 0.62);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 900;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-dialog {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
 }
 
 .footer-brand strong {
@@ -275,13 +371,128 @@ textarea:focus-visible {
 .footer-copy {
   font-size: 0.9rem;
   color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.modal-specs {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  font-size: 0.86rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+
+/* 9. Toast Notification */
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: min(360px, calc(100vw - 2.5rem));
+  pointer-events: none;
+}
+
+.toast {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 0.88rem 1.15rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--color-gold);
+  font-size: 0.92rem;
+  font-weight: 500;
+  pointer-events: auto;
+  animation: toastSlideIn 0.25s ease;
+}
+
+.toast--success {
+  background-color: var(--color-success);
+  border-left-color: #FFFFFF;
+}
+
+.toast--warning {
+  background-color: var(--color-warning);
+  border-left-color: #FFFFFF;
+}
+
+.toast--error {
+  background-color: var(--color-error);
+  border-left-color: #FFFFFF;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 10. Shared Footer */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  padding: 3.75rem 0 1.75rem;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(226, 222, 212, 0.2);
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.footer-text {
+  color: rgba(247, 244, 237, 0.82);
+  font-size: 0.92rem;
+  max-width: 34ch;
+}
+
+.footer-heading {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  margin-bottom: 0.9rem;
 }
 
 .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  font-size: 0.95rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.footer-links a {
+  color: rgba(247, 244, 237, 0.86);
+  transition: color var(--transition);
 }
 
 .footer-links a {
@@ -296,12 +507,23 @@ textarea:focus-visible {
 /* 7. Responsive Navigation & Footer (Under 768px) */
 @media (max-width: 768px) {
   .nav-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    order: 3;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    order: 2;
   }
 
   .site-nav {
     display: none;
     width: 100%;
+    order: 4;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .site-nav.open {
@@ -311,13 +533,35 @@ textarea:focus-visible {
   .nav-list {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border);
+    gap: 0.7rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .section {
+    padding: 3rem 0;
   }
 
-  .footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .products-grid,
+  .artisans-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .icon-counter-btn .counter-label {
+    display: none;
+  }
+
+  .announcement-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .modal-content {
+    padding: 1.35rem;
   }
 }
