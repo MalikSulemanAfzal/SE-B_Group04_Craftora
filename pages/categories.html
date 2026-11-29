@@ -131,7 +131,40 @@
           <a href="marketplace.html" class="btn btn-outline">View All Marketplace</a>
         </div>
 
+        <!-- Filter by Region Pill Bar -->
+        <div class="region-filter-bar" role="region" aria-label="Filter categories by Pakistani craft region">
+          <div class="region-filter-top">
+            <span class="region-filter-label">Filter by Region</span>
+            <span id="region-filter-status" class="region-filter-status" aria-live="polite">
+              Showing all 9 categories
+            </span>
+          </div>
+          <div id="region-filter-pills" class="region-filter-pills" role="group" aria-label="Pakistani craft regions">
+            <button type="button" class="region-pill-btn is-active" data-region-filter="all" aria-pressed="true">
+              All Regions
+            </button>
+            <button type="button" class="region-pill-btn" data-region-filter="punjab" aria-pressed="false">
+              Punjab
+            </button>
+            <button type="button" class="region-pill-btn" data-region-filter="sindh" aria-pressed="false">
+              Sindh
+            </button>
+            <button type="button" class="region-pill-btn" data-region-filter="kpk" aria-pressed="false">
+              KPK &amp; Northern Areas
+            </button>
+          </div>
+        </div>
+
         <div id="categories-grid" class="categories-grid" aria-live="polite"></div>
+
+        <div id="categories-region-empty" class="categories-region-empty" hidden>
+          <p id="categories-region-empty-text">
+            No dedicated craft categories are listed for this region yet.
+          </p>
+          <button type="button" id="region-reset-btn" class="btn btn-outline btn-sm">
+            Show All Regions
+          </button>
+        </div>
       </div>
     </section>
 

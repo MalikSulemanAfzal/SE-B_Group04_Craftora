@@ -1205,11 +1205,26 @@
     return buildFallbackImageURI(categoryObj.name, categoryObj.countLabel || "Craftora Heritage");
   }
 
+  function resolveCategoryRegion(categoryObj) {
+    const label = String(
+      (categoryObj && (categoryObj.region || categoryObj.countLabel)) || ""
+    ).toLowerCase();
+    if (/(sindh|matiari|hala)/.test(label)) return "sindh";
+    if (/(punjab|multan|chiniot|lahore|rawalpindi)/.test(label)) return "punjab";
+    if (/(kpk|khyber|swat|peshawar|northern|gilgit|hunza|chitral)/.test(label)) return "kpk";
+    return "all-regions";
+  }
+
   function initCategoriesPage() {
     const gridEl = document.getElementById("categories-grid");
     const popularEl = document.getElementById("popular-categories-list");
     const totalCatsEl = document.getElementById("categories-total-count");
     const totalProductsEl = document.getElementById("categories-products-total");
+    const regionPillsWrap = document.getElementById("region-filter-pills");
+    const regionStatusEl = document.getElementById("region-filter-status");
+    const regionEmptyEl = document.getElementById("categories-region-empty");
+    const regionEmptyTextEl = document.getElementById("categories-region-empty-text");
+    const regionResetBtn = document.getElementById("region-reset-btn");
 
     if (!gridEl) return;
 
@@ -1222,6 +1237,7 @@
         category: cat,
         count: matching.length,
         matchingProducts: matching,
+        regionKey: resolveCategoryRegion(cat),
         href: "marketplace.html?category=" + encodeURIComponent(cat.id)
       };
     });
@@ -1233,48 +1249,115 @@
       totalProductsEl.textContent = String(products.length);
     }
 
-    gridEl.innerHTML = "";
-    const gridFrag = document.createDocumentFragment();
+    const REGION_LABELS = {
+      all: "All Regions",
+      punjab: "Punjab",
+      sindh: "Sindh",
+      kpk: "KPK & Northern Areas"
+    };
 
-    enriched.forEach((entry) => {
-      const cat = entry.category;
-      const countText = formatProductCountLabel(entry.count);
-      const fallbackURI = buildFallbackImageURI(cat.name, cat.countLabel || "Pakistani Handicrafts");
-      const imgSrc = resolveCategoryImage(cat, entry.matchingProducts) || fallbackURI;
+    function renderCategoryCards(selectedRegion) {
+      const region = selectedRegion || "all";
+      const visibleEntries =
+        region === "all"
+          ? enriched
+          : enriched.filter((entry) => entry.regionKey === region);
 
-      const cardLink = document.createElement("a");
-      cardLink.href = entry.href;
-      cardLink.className = "category-card";
-      cardLink.setAttribute("data-category-id", cat.id);
-      cardLink.setAttribute("aria-label", cat.name + " (" + countText + ") — Open in Marketplace");
-      cardLink.innerHTML = `
-        <div class="category-card-media">
-          <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(cat.name)} Pakistani handicraft collection" loading="lazy">
-          <span class="category-count-pill">${escapeHTML(countText)}</span>
-          <span class="category-region-pill">${escapeHTML(cat.countLabel || "Pakistan")}</span>
-        </div>
-        <div class="category-card-body">
-          <h3 class="category-card-title">${escapeHTML(cat.name)}</h3>
-          <p class="category-card-desc">${escapeHTML(cat.description || "")}</p>
-          <div class="category-card-footer">
-            <span>Browse ${escapeHTML(cat.name)}</span>
-            <span aria-hidden="true">&rarr;</span>
-          </div>
-        </div>
-      `;
-
-      const imgEl = cardLink.querySelector("img");
-      if (imgEl) {
-        imgEl.addEventListener("error", function handleImgError() {
-          imgEl.removeEventListener("error", handleImgError);
-          imgEl.src = fallbackURI;
+      if (regionPillsWrap) {
+        regionPillsWrap.querySelectorAll("[data-region-filter]").forEach((btn) => {
+          const isMatch = btn.getAttribute("data-region-filter") === region;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
         });
       }
 
-      gridFrag.appendChild(cardLink);
-    });
+      if (regionStatusEl) {
+        const count = visibleEntries.length;
+        if (region === "all") {
+          regionStatusEl.textContent = "Showing all " + count + " categories";
+        } else {
+          const label = REGION_LABELS[region] || region;
+          regionStatusEl.textContent =
+            "Showing " + count + (count === 1 ? " category" : " categories") + " in " + label;
+        }
+      }
 
-    gridEl.appendChild(gridFrag);
+      gridEl.innerHTML = "";
+
+      if (visibleEntries.length === 0) {
+        gridEl.hidden = true;
+        if (regionEmptyEl) regionEmptyEl.hidden = false;
+        if (regionEmptyTextEl) {
+          regionEmptyTextEl.textContent =
+            "No dedicated craft categories are listed for " +
+            (REGION_LABELS[region] || region) +
+            " yet. Explore All Regions to view all 9 traditional crafts.";
+        }
+        return;
+      }
+
+      gridEl.hidden = false;
+      if (regionEmptyEl) regionEmptyEl.hidden = true;
+
+      const gridFrag = document.createDocumentFragment();
+
+      visibleEntries.forEach((entry) => {
+        const cat = entry.category;
+        const countText = formatProductCountLabel(entry.count);
+        const fallbackURI = buildFallbackImageURI(cat.name, cat.countLabel || "Pakistani Handicrafts");
+        const imgSrc = resolveCategoryImage(cat, entry.matchingProducts) || fallbackURI;
+
+        const cardLink = document.createElement("a");
+        cardLink.href = entry.href;
+        cardLink.className = "category-card";
+        cardLink.setAttribute("data-category-id", cat.id);
+        cardLink.setAttribute("data-region", entry.regionKey);
+        cardLink.setAttribute("aria-label", cat.name + " (" + countText + ") — Open in Marketplace");
+        cardLink.innerHTML = `
+          <div class="category-card-media">
+            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(cat.name)} Pakistani handicraft collection" loading="lazy">
+            <span class="category-count-pill">${escapeHTML(countText)}</span>
+            <span class="category-region-pill">${escapeHTML(cat.countLabel || "Pakistan")}</span>
+          </div>
+          <div class="category-card-body">
+            <h3 class="category-card-title">${escapeHTML(cat.name)}</h3>
+            <p class="category-card-desc">${escapeHTML(cat.description || "")}</p>
+            <div class="category-card-footer">
+              <span>Browse ${escapeHTML(cat.name)}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </div>
+          </div>
+        `;
+
+        const imgEl = cardLink.querySelector("img");
+        if (imgEl) {
+          imgEl.addEventListener("error", function handleImgError() {
+            imgEl.removeEventListener("error", handleImgError);
+            imgEl.src = fallbackURI;
+          });
+        }
+
+        gridFrag.appendChild(cardLink);
+      });
+
+      gridEl.appendChild(gridFrag);
+    }
+
+    if (regionPillsWrap) {
+      regionPillsWrap.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-region-filter]");
+        if (!btn) return;
+        renderCategoryCards(btn.getAttribute("data-region-filter") || "all");
+      });
+    }
+
+    if (regionResetBtn) {
+      regionResetBtn.addEventListener("click", () => {
+        renderCategoryCards("all");
+      });
+    }
+
+    renderCategoryCards("all");
 
     if (popularEl) {
       const sortedPopular = enriched
