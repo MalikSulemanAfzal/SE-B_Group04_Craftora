@@ -421,6 +421,29 @@
       );
       setElementText("#summary-total", formatCurrencyPKR(summary.total));
 
+      // Direct fallback calculation from rendered resolvedItems so totals never stay Rs. 0
+      if (Array.isArray(stockCheck.resolvedItems) && stockCheck.resolvedItems.length > 0) {
+        const calcQty = stockCheck.resolvedItems.reduce((acc, r) => acc + Math.max(0, Math.floor(Number(r.quantity) || 0)), 0);
+        const calcSubtotal = stockCheck.resolvedItems.reduce((acc, r) => {
+          const price = Number(r.product && r.product.price) || 0;
+          const q = Math.max(0, Math.floor(Number(r.quantity) || 0));
+          return acc + price * q;
+        }, 0);
+        const promoVal = String(state.appliedPromoCode || "").trim().toUpperCase();
+        const calcDiscount = promoVal === "CRAFT10" ? Math.min(1500, Math.round(calcSubtotal * 0.1)) : 0;
+        const calcShipping = deliveryMethod === "express" ? 450 : (calcSubtotal >= 10000 ? 0 : 250);
+        const calcTotal = Math.max(0, calcSubtotal - calcDiscount) + calcShipping;
+
+        setElementText("#summary-item-count", calcQty);
+        setElementText("#summary-subtotal", formatCurrencyPKR(calcSubtotal));
+        if (calcDiscount > 0) {
+          if (discountRow) discountRow.hidden = false;
+          setElementText("#summary-discount", `- ${formatCurrencyPKR(calcDiscount)}`);
+        }
+        setElementText("#summary-shipping", calcShipping === 0 ? "Free" : formatCurrencyPKR(calcShipping));
+        setElementText("#summary-total", formatCurrencyPKR(calcTotal));
+      }
+
       if (placeOrderBtn) {
         placeOrderBtn.disabled = !stockCheck.valid;
       }
