@@ -1,3 +1,4 @@
+<<<<<<< HEAD:help.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,3 +300,306 @@
   <script src="../js/help.js" defer></script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Centre &amp; Contact | Craftora</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/help.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT STRIP ================= -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <strong>Heritage Dispatch:</strong> Complimentary insured delivery across Pakistan on orders above PKR 5,000.
+      </p>
+      <a href="marketplace.html" class="announcement-link">Browse New Arrivals &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Craftora Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L20 8.5V15.5L12 21L4 15.5V8.5L12 3Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>Craftora</span>
+      </a>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+          <li><a href="artisan-directory.html" class="nav-link">Artisans</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="help.html" class="nav-link active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="header-wishlist-btn"
+          class="icon-counter-btn"
+          aria-label="View Wishlist count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="counter-label">Wishlist</span>
+          <span class="counter-badge js-wishlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="header-cart-btn"
+          class="icon-counter-btn"
+          aria-label="View Shopping Bag count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="counter-label">Bag</span>
+          <span class="counter-badge js-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="site-main">
+
+    <!-- 1. Hero with Search Bar -->
+    <section class="help-hero">
+      <div class="container help-hero-content">
+        <h1>How can we help?</h1>
+        <p>
+          Find quick answers about handmade orders, shipping, artisan partnerships,
+          or reach out directly to our support team.
+        </p>
+
+        <div class="help-search-wrap">
+          <label for="faq-search" class="sr-only">Search help topics</label>
+          <input
+            type="search"
+            id="faq-search"
+            class="help-search-input"
+            placeholder="Search help topics..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Topic Filter Buttons & 3. FAQ Accordion -->
+    <section class="help-section" aria-labelledby="faq-section-heading">
+      <div class="container">
+        <h2 id="faq-section-heading" class="section-title">Frequently Asked Questions</h2>
+
+        <!-- Topic Buttons -->
+        <div class="topic-filters" role="group" aria-label="Filter FAQs by topic">
+          <button type="button" class="topic-btn active" data-topic="All">All Topics</button>
+          <button type="button" class="topic-btn" data-topic="Orders">Orders</button>
+          <button type="button" class="topic-btn" data-topic="Delivery">Delivery</button>
+          <button type="button" class="topic-btn" data-topic="Returns">Returns</button>
+          <button type="button" class="topic-btn" data-topic="Payments">Payments</button>
+          <button type="button" class="topic-btn" data-topic="Artisans">Artisans</button>
+          <button type="button" class="topic-btn" data-topic="Account">Account</button>
+        </div>
+
+        <!-- Dynamic FAQ Groups -->
+        <div id="faq-container" class="faq-container">
+          <!-- Rendered dynamically by js/help.js -->
+        </div>
+
+        <div id="faq-empty" class="faq-empty" hidden>
+          <p>No results found</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Two-Column Contact Section -->
+    <section class="help-section help-contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="section-title">Contact Us</h2>
+
+        <div class="contact-grid">
+          <!-- Left Column: Contact Info Cards -->
+          <div class="contact-info-list">
+            <article class="contact-info-card">
+              <h3>Email Support</h3>
+              <p><a href="mailto:support@craftora.pk" class="contact-link">support@craftora.pk</a></p>
+              <span class="contact-sub">We reply to most inquiries within 24 hours.</span>
+            </article>
+
+            <article class="contact-info-card">
+              <h3>Phone</h3>
+              <p><a href="tel:+92518432910" class="contact-link">+92 51 843 2910</a></p>
+              <span class="contact-sub">Customer &amp; artisan assistance line.</span>
+            </article>
+
+            <article class="contact-info-card">
+              <h3>Workshop Hub Address</h3>
+              <p>Street 14, F-7 Markaz, Islamabad, Pakistan</p>
+              <span class="contact-sub">Craftora Studio &amp; Partner Desk.</span>
+            </article>
+
+            <article class="contact-info-card">
+              <h3>Support Hours</h3>
+              <p>Monday – Saturday, 9:00 AM – 6:00 PM PKT</p>
+              <span class="contact-sub">Closed on Sundays &amp; public holidays.</span>
+            </article>
+          </div>
+
+          <!-- Right Column: Contact Form -->
+          <div class="contact-form-card">
+            <h3>Send Us a Message</h3>
+            <p class="demo-disclaimer">
+              This is a demo project. Messages are not actually sent.
+            </p>
+
+            <form id="contact-form" novalidate>
+              <div class="contact-field">
+                <label for="contact-name">Full Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Enter your full name"
+                  required
+                >
+                <span id="error-name" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-email">Email</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                >
+                <span id="error-email" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-subject">Subject</label>
+                <select id="contact-subject" name="subject" required>
+                  <option value="">Choose a subject</option>
+                  <option value="Order Inquiry">Order Inquiry</option>
+                  <option value="Delivery &amp; Shipping">Delivery &amp; Shipping</option>
+                  <option value="Returns &amp; Refunds">Returns &amp; Refunds</option>
+                  <option value="Payment Help">Payment Help</option>
+                  <option value="Become an Artisan">Become an Artisan</option>
+                  <option value="Product Management">Product Management</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span id="error-subject" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell us how we can help..."
+                  required
+                ></textarea>
+                <span id="error-message" class="field-error" role="alert" hidden></span>
+              </div>
+
+              <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+                Thanks! We'll get back to you within 24 hours.
+              </div>
+
+              <button type="submit" class="btn-primary contact-submit-btn">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-name">Craftora</a>
+          <p class="footer-text">
+            A curated marketplace celebrating authentic Pakistani handicrafts, independent maker workshops, and timeless regional artistry.
+          </p>
+          <p class="footer-disclosure">
+            <strong>AI Image Disclosure:</strong> Images on this website were generated using Gemini.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Homepage</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="artisan-directory.html">Artisan Directory</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Craft Categories</h3>
+          <ul class="footer-links">
+            <li><a href="marketplace.html?category=pottery">Multani Blue Pottery</a></li>
+            <li><a href="marketplace.html?category=textiles">Ajrak &amp; Swati Textiles</a></li>
+            <li><a href="marketplace.html?category=woodcraft">Chiniot Woodwork</a></li>
+            <li><a href="marketplace.html?category=traditional-home-decor">Copperware &amp; Lamps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Info</h3>
+          <ul class="footer-links">
+            <li><a href="help.html">Help &amp; Contact</a></li>
+            <li><a href="product-management.html">Product Management</a></li>
+            <li><span>Artisan profiles marked a001–a006 are fictional demo profiles.</span></li>
+            <li><span>Currency: Pakistani Rupee (PKR)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Craftora — SE-B Group 04 Academic Project. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Images on this website were generated using Google Antigravity</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/help.js" defer></script>
+</body>
+</html>
+>>>>>>> origin/main:pages/help.html

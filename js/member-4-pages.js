@@ -197,6 +197,14 @@
     );
   }
 
+  function formatCurrencyPKR(amount) {
+    if (Utils && typeof Utils.formatPKR === "function") {
+      return Utils.formatPKR(amount);
+    }
+    const value = Math.round(Number(amount) || 0);
+    return `Rs. ${value.toLocaleString("en-PK")}`;
+  }
+
   // Fallback image matches components.js style for consistent presentation
   function getItemThumbFallback(category) {
     const label = Utils.escapeHTML(category || "Craft");
@@ -297,7 +305,7 @@
         standardFeeLabel.textContent = "FREE";
         standardFeeLabel.classList.add("is-free");
       } else {
-        standardFeeLabel.textContent = Utils.formatPKR(standardFee);
+        standardFeeLabel.textContent = formatCurrencyPKR(standardFee);
         standardFeeLabel.classList.remove("is-free");
       }
     }
@@ -312,10 +320,10 @@
       progressFillEl.style.width = `${pct}%`;
 
       if (subtotal >= threshold) {
-        progressTextEl.textContent = "You unlocked FREE Standard Delivery (Rs. 10,000+ order)!";
+        progressTextEl.textContent = `You unlocked FREE Standard Delivery (${formatCurrencyPKR(threshold)}+ order)!`;
       } else {
         const remaining = threshold - subtotal;
-        progressTextEl.textContent = `Add ${Utils.formatPKR(remaining)} more for FREE Standard Delivery.`;
+        progressTextEl.textContent = `Add ${formatCurrencyPKR(remaining)} more for FREE Standard Delivery.`;
       }
     }
 
@@ -369,11 +377,11 @@
               <div class="summary-item-info">
                 <p class="summary-item-title">${Utils.escapeHTML(product.title)}</p>
                 <p class="summary-item-meta">
-                  ${Utils.escapeHTML(Utils.formatPKR(product.price))} &times; ${Utils.escapeHTML(safeQty)}
+                  ${Utils.escapeHTML(formatCurrencyPKR(product.price))} &times; ${Utils.escapeHTML(safeQty)}
                 </p>
                 ${warningHTML}
               </div>
-              <span class="summary-item-total">${Utils.escapeHTML(Utils.formatPKR(lineTotal))}</span>
+              <span class="summary-item-total">${Utils.escapeHTML(formatCurrencyPKR(lineTotal))}</span>
             </li>
           `;
         })
@@ -392,23 +400,49 @@
       updateDeliveryCardLabels(summary.subtotal);
       updateShippingProgress(summary.subtotal);
 
-      document.querySelector("#summary-item-count").textContent = String(summary.itemCount);
-      document.querySelector("#summary-subtotal").textContent = Utils.formatPKR(summary.subtotal);
+      setElementText("#summary-item-count", summary.itemCount);
+      setElementText("#summary-subtotal", formatCurrencyPKR(summary.subtotal));
 
       const discountRow = document.querySelector("#summary-discount-row");
-      if (summary.discount > 0 && summary.promo.valid) {
-        discountRow.hidden = false;
-        document.querySelector("#summary-promo-label").textContent = summary.promo.code;
-        document.querySelector("#summary-discount").textContent = `- ${Utils.formatPKR(summary.discount)}`;
-      } else {
-        discountRow.hidden = true;
+      if (discountRow) {
+        if (summary.discount > 0 && summary.promo.valid) {
+          discountRow.hidden = false;
+          setElementText("#summary-promo-label", summary.promo.code);
+          setElementText("#summary-discount", `- ${formatCurrencyPKR(summary.discount)}`);
+        } else {
+          discountRow.hidden = true;
+        }
       }
 
-      document.querySelector("#summary-method-label").textContent =
-        DELIVERY_LABELS[deliveryMethod] || "Standard";
-      document.querySelector("#summary-shipping").textContent =
-        summary.shipping === 0 ? "Free" : Utils.formatPKR(summary.shipping);
-      document.querySelector("#summary-total").textContent = Utils.formatPKR(summary.total);
+      setElementText("#summary-method-label", DELIVERY_LABELS[deliveryMethod] || "Standard");
+      setElementText(
+        "#summary-shipping",
+        summary.shipping === 0 ? "Free" : formatCurrencyPKR(summary.shipping)
+      );
+      setElementText("#summary-total", formatCurrencyPKR(summary.total));
+
+      // Direct fallback calculation from rendered resolvedItems so totals never stay Rs. 0
+      if (Array.isArray(stockCheck.resolvedItems) && stockCheck.resolvedItems.length > 0) {
+        const calcQty = stockCheck.resolvedItems.reduce((acc, r) => acc + Math.max(0, Math.floor(Number(r.quantity) || 0)), 0);
+        const calcSubtotal = stockCheck.resolvedItems.reduce((acc, r) => {
+          const price = Number(r.product && r.product.price) || 0;
+          const q = Math.max(0, Math.floor(Number(r.quantity) || 0));
+          return acc + price * q;
+        }, 0);
+        const promoVal = String(state.appliedPromoCode || "").trim().toUpperCase();
+        const calcDiscount = promoVal === "CRAFT10" ? Math.min(1500, Math.round(calcSubtotal * 0.1)) : 0;
+        const calcShipping = deliveryMethod === "express" ? 450 : (calcSubtotal >= 10000 ? 0 : 250);
+        const calcTotal = Math.max(0, calcSubtotal - calcDiscount) + calcShipping;
+
+        setElementText("#summary-item-count", calcQty);
+        setElementText("#summary-subtotal", formatCurrencyPKR(calcSubtotal));
+        if (calcDiscount > 0) {
+          if (discountRow) discountRow.hidden = false;
+          setElementText("#summary-discount", `- ${formatCurrencyPKR(calcDiscount)}`);
+        }
+        setElementText("#summary-shipping", calcShipping === 0 ? "Free" : formatCurrencyPKR(calcShipping));
+        setElementText("#summary-total", formatCurrencyPKR(calcTotal));
+      }
 
       // Direct fallback calculation from rendered resolvedItems so totals never stay Rs. 0
       if (Array.isArray(stockCheck.resolvedItems) && stockCheck.resolvedItems.length > 0) {
@@ -731,7 +765,7 @@
             const lineTotal = Number(item.lineTotal) || unitPrice * qty;
 
             const metaDetails = [
-              `${Utils.formatPKR(unitPrice)} × ${qty}`,
+              `${formatCurrencyPKR(unitPrice)} × ${qty}`,
               category,
               region,
               artisan ? `By ${artisan.name}` : ""
@@ -752,7 +786,7 @@
                   <p class="summary-item-title">${Utils.escapeHTML(item.title || (product ? product.title : "Handcrafted Item"))}</p>
                   <p class="summary-item-meta">${Utils.escapeHTML(metaDetails)}</p>
                 </div>
-                <span class="summary-item-total">${Utils.escapeHTML(Utils.formatPKR(lineTotal))}</span>
+                <span class="summary-item-total">${Utils.escapeHTML(formatCurrencyPKR(lineTotal))}</span>
               </li>
             `;
           })
@@ -780,22 +814,22 @@
       order.deliveryMethodLabel || DELIVERY_LABELS[order.deliveryMethod] || "Standard";
 
     setElementText("#conf-item-count", itemCount);
-    setElementText("#conf-subtotal", Utils.formatPKR(subtotal));
+    setElementText("#conf-subtotal", formatCurrencyPKR(subtotal));
 
     const discountRow = document.querySelector("#conf-discount-row");
     if (discountRow) {
       if (discount > 0) {
         discountRow.hidden = false;
         setElementText("#conf-promo-code", order.promoCode || "CRAFT10");
-        setElementText("#conf-discount", `- ${Utils.formatPKR(discount)}`);
+        setElementText("#conf-discount", `- ${formatCurrencyPKR(discount)}`);
       } else {
         discountRow.hidden = true;
       }
     }
 
     setElementText("#conf-delivery-label", deliveryLabel);
-    setElementText("#conf-shipping", shipping === 0 ? "Free" : Utils.formatPKR(shipping));
-    setElementText("#conf-total", Utils.formatPKR(total));
+    setElementText("#conf-shipping", shipping === 0 ? "Free" : formatCurrencyPKR(shipping));
+    setElementText("#conf-total", formatCurrencyPKR(total));
 
     // Customer contact & delivery address details
     const fullAddress = [
@@ -837,7 +871,7 @@
     const paymentLabel =
       order.paymentMethodLabel || PAYMENT_LABELS[order.paymentMethod] || "Demo Payment";
     setElementText("#conf-payment-method", paymentLabel);
-    setElementText("#conf-payment-total", Utils.formatPKR(total));
+    setElementText("#conf-payment-total", formatCurrencyPKR(total));
   }
 
   /* --- Customer Dashboard Page Controller --- */
@@ -928,7 +962,7 @@
       }, 0);
 
       setElementText("#stat-total-orders", totalOrders);
-      setElementText("#stat-total-spend", Utils.formatPKR(totalSpend));
+      setElementText("#stat-total-spend", formatCurrencyPKR(totalSpend));
       setElementText("#stat-wishlist-count", wishlist.length);
       setElementText("#stat-cart-count", cartCount);
 
@@ -943,7 +977,7 @@
           latestContainer.innerHTML = `
             <div class="dashboard-empty-box">
               <p>No demo orders placed yet. Explore Pakistani handicrafts to place your first demo order.</p>
-              <a href="marketplace.html" class="btn btn-primary btn-sm">Browse Handicrafts</a>
+              <a href="marketplace.html" class="btn btn-primary btn-sm">Continue Shopping</a>
             </div>
           `;
         } else {
@@ -978,7 +1012,7 @@
                 </div>
                 <div class="detail-row">
                   <dt>Demo Total</dt>
-                  <dd>${Utils.escapeHTML(Utils.formatPKR(total))}</dd>
+                  <dd>${Utils.escapeHTML(formatCurrencyPKR(total))}</dd>
                 </div>
               </dl>
               <div>
@@ -1020,7 +1054,7 @@
                     </p>
                   </div>
                   <div class="recent-order-right">
-                    <strong>${Utils.escapeHTML(Utils.formatPKR(total))}</strong>
+                    <strong>${Utils.escapeHTML(formatCurrencyPKR(total))}</strong>
                     <a href="${receiptHref}" class="btn btn-outline btn-sm">
                       Receipt
                     </a>
