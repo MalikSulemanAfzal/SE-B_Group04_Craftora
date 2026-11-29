@@ -1128,3 +1128,27 @@
     initCustomerDashboardPage
   };
 })(typeof window !== "undefined" ? window : globalThis);
+
+/* Sync Standard Delivery radio card rate with PKR threshold (Free >= 10,000 else Rs. 250) */
+(() => {
+  const syncStandardLabel = () => {
+    const label = document.getElementById("standard-delivery-rate-label");
+    if (!label) return;
+    let subtotal = 0;
+    try {
+      const raw = localStorage.getItem("craftora_cart");
+      const items = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(items)) {
+        subtotal = items.reduce((sum, it) => {
+          const price = Number(it.price || it.unitPrice || 0);
+          const qty = Number(it.quantity || it.qty || 1);
+          return sum + price * qty;
+        }, 0);
+      }
+    } catch (_) {}
+    label.textContent = subtotal >= 10000 ? "Rs. 0 (Free)" : "Rs. 250";
+  };
+  document.addEventListener("DOMContentLoaded", syncStandardLabel);
+  window.addEventListener("storage", syncStandardLabel);
+  setTimeout(syncStandardLabel, 150);
+})();
