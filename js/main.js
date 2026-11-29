@@ -353,3 +353,23 @@
     showToast: showToast
   };
 })(window);
+
+/* Direct navigation to Wishlist and Shopping Bag pages from header buttons */
+document.addEventListener("click", (e) => {
+  const wishBtn = e.target.closest("#header-wishlist-btn");
+  if (wishBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "wishlist.html" : "pages/wishlist.html";
+    return;
+  }
+
+  const cartBtn = e.target.closest("#header-cart-btn");
+  if (cartBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "cart.html" : "pages/cart.html";
+  }
+}, true);
