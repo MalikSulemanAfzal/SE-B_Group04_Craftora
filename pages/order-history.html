@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History | Craftora</title>
+  <!-- Editorial serif & clean sans fonts matching Craftora's shared theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <!-- Shared base styles followed by Order History page styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/order-history.css">
+</head>
+<body class="order-history-page">
+
+  <!-- Top Heritage Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Celebrating Pakistani craftsmanship &middot; Thoughtful objects, made by hand</span>
+      <a href="../index.html" class="announcement-link">Discover our story</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-lockup" aria-label="Craftora Home">
+        <span class="brand-emblem" aria-hidden="true">C</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">craftora</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-tagline">MADE WITH HERITAGE</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        &#9776;
+      </button>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="order-history.html" class="nav-link active" aria-current="page">My Orders</a></li>
+          <li><a href="artisan-registration.html" class="nav-link">Become an Artisan</a></li>
+          <li><a href="artisan-dashboard.html" class="nav-link">Artisan Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="site-main">
+    <!-- Dark Green Heritage Hero -->
+    <section class="orders-hero">
+      <div class="container orders-hero-inner">
+        <div class="hero-badges">
+          <p class="orders-eyebrow">YOUR CRAFTORA PURCHASES</p>
+          <span class="sample-pill">Sample Orders Preview</span>
+        </div>
+        <h1 class="orders-heading">
+          Order History
+          <span class="heading-accent">Every handcrafted piece, tracked.</span>
+        </h1>
+        <p class="orders-subtitle">
+          Review your artisan orders, check delivery progress, and filter between pending and delivered crafts.
+        </p>
+      </div>
+    </section>
+
+    <!-- Orders Workspace -->
+    <section class="orders-section" aria-labelledby="orders-list-heading">
+      <div class="container">
+        <!-- Sample Data Notice -->
+        <div class="sample-notice" role="note">
+          <strong>Sample Order Data:</strong>
+          <span>Displaying sample Craftora orders for this frontend preview until shared backend order data is connected.</span>
+        </div>
+
+        <!-- Filter Controls & Visible Order Count -->
+        <div class="orders-toolbar">
+          <div class="toolbar-heading-group">
+            <h2 id="orders-list-heading" class="toolbar-title">Recent Purchases</h2>
+            <p id="order-count" class="order-count" role="status" aria-live="polite">
+              Showing 0 orders
+            </p>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter orders by status">
+            <button
+              type="button"
+              class="filter-btn is-active"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All <span class="filter-count" data-count-for="all">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="pending"
+              aria-pressed="false"
+            >
+              Pending <span class="filter-count" data-count-for="pending">0</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="delivered"
+              aria-pressed="false"
+            >
+              Delivered <span class="filter-count" data-count-for="delivered">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Cards Grid (populated by js/order-history.js) -->
+        <div id="orders-grid" class="orders-grid" aria-live="polite"></div>
+
+        <!-- Empty Filter State -->
+        <div id="orders-empty" class="orders-empty" hidden>
+          <p class="empty-title">No orders match this filter</p>
+          <p class="empty-copy">Try selecting &ldquo;All&rdquo; to view your complete sample order history.</p>
+        </div>
+
+        <noscript>
+          <p class="noscript-note">
+            Please enable JavaScript in your browser to view and filter your Craftora order history.
+          </p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Craftora</strong>
+        <p>Supporting local craftsmanship and handmade quality.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="order-history.html">My Orders</a></li>
+          <li><a href="artisan-registration.html">Become an Artisan</a></li>
+          <li><a href="artisan-dashboard.html">Artisan Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <p class="footer-copy">&copy; 2026 Craftora. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/order-history.js" defer></script>
+</body>
+</html>
