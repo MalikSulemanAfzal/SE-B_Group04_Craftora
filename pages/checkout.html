@@ -107,6 +107,42 @@
 })();
 </script>
 
+
+<style id="craftora-legend-fix">
+  fieldset legend.checkout-card-title {
+    float: none !important;
+    width: auto !important;
+    display: block !important;
+    margin-bottom: 14px !important;
+    padding-top: 4px !important;
+    line-height: 1.35 !important;
+  }
+  fieldset:has(> legend.checkout-card-title) {
+    padding-top: 18px !important;
+  }
+</style>
+<script id="craftora-dom-cleaner">
+(() => {
+  const scrub = () => {
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.children.length === 0) {
+        const txt = (el.textContent || "").trim();
+        if (/Product\s+["']?undefined["']?\s+is no longer available in the catalog/i.test(txt)) {
+          const container = el.closest("li, tr, .alert, .notice, .error-message, .validation-message, div") || el;
+          if (container && container !== document.body && container.tagName !== "MAIN") {
+            container.remove();
+          }
+        }
+      }
+    });
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    scrub();
+    new MutationObserver(scrub).observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 </head>
 <body data-page="checkout">
 
