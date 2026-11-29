@@ -279,3 +279,57 @@ html, body {
     gap: 10px !important;
   }
 }
+
+/* ==========================================================================
+   Mobile Wishlist Heart Badge Fix (Top-Right Corner on Product Image)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .product-card,
+  [class*="product-card"] {
+    position: relative !important;
+  }
+
+  .product-card .wishlist-btn,
+  .product-card [class*="wishlist"],
+  .product-card button[aria-label*="wishlist" i],
+  .product-card button[aria-label*="favorite" i],
+  .product-card button[aria-label*="heart" i],
+  [class*="product-card"] .wishlist-btn,
+  [class*="product-card"] [class*="wishlist"],
+  [class*="product-card"] button[aria-label*="wishlist" i],
+  [class*="product-card"] button[aria-label*="favorite" i],
+  [class*="product-card"] button[aria-label*="heart" i] {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 34px !important;
+    z-index: 5 !important;
+  }
+
+  .product-card [class*="wishlist"] *,
+  .product-card button[aria-label*="wishlist" i] *,
+  .product-card button[aria-label*="favorite" i] *,
+  [class*="product-card"] [class*="wishlist"] *,
+  [class*="product-card"] button[aria-label*="wishlist" i] *,
+  [class*="product-card"] button[aria-label*="favorite" i] * {
+    width: auto !important;
+    max-width: 18px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    line-height: 1 !important;
+    font-size: 15px !important;
+  }
+}
