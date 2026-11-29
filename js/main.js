@@ -432,3 +432,50 @@ document.addEventListener("click", (e) => {
     });
   });
 })();
+
+/* Craftora Mobile Responsive Fix (<= 768px) */
+(() => {
+  const style = document.createElement("style");
+  style.id = "craftora-mobile-responsive-fix";
+  style.textContent = `
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @media (max-width: 768px) {
+      header nav, .main-nav, .nav-links {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+      [class*="grid"], .products-grid, .artisan-grid, .artisans-grid, .cards-grid,
+      [class*="catalog"] > div, [class*="directory"] > div {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      [class*="card"], .product-card, .artisan-card {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden;
+      }
+      [class*="card"] *, .product-card *, .artisan-card * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .product-card button, .product-card .btn, .product-card a[class*="btn"],
+      [class*="card-actions"], [class*="action-row"] {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+      .product-card button, .product-card .btn {
+        white-space: normal !important;
+        text-align: center;
+      }
+    }
+  `;
+  if (!document.getElementById("craftora-mobile-responsive-fix")) {
+    document.head.appendChild(style);
+  }
+})();
