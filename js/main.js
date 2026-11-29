@@ -374,32 +374,61 @@ document.addEventListener("click", (e) => {
   }
 }, true);
 
-/* Ensure Member 4 Customer Dashboard & Checkout links appear in header navigation across all pages */
-document.addEventListener("DOMContentLoaded", () => {
-  const inPages = window.location.pathname.includes("/pages/");
-  const prefix = inPages ? "" : "pages/";
-  const nav = document.querySelector("#main-nav, .main-nav, header nav ul, .nav-links");
-  if (nav && !nav.querySelector('a[href*="customer-dashboard.html"]')) {
-    const dashLink = document.createElement("a");
-    dashLink.href = `${prefix}customer-dashboard.html`;
-    dashLink.textContent = "Account";
-    dashLink.className = nav.querySelector("a")?.className || "";
-
-    const checkoutLink = document.createElement("a");
-    checkoutLink.href = `${prefix}checkout.html`;
-    checkoutLink.textContent = "Checkout";
-    checkoutLink.className = nav.querySelector("a")?.className || "";
-
-    if (nav.tagName === "UL") {
-      const li1 = document.createElement("li");
-      li1.appendChild(dashLink);
-      const li2 = document.createElement("li");
-      li2.appendChild(checkoutLink);
-      nav.appendChild(li1);
-      nav.appendChild(li2);
-    } else {
-      nav.appendChild(dashLink);
-      nav.appendChild(checkoutLink);
+/* Craftora Nav Fix: clean Account & Checkout links + underline only on hover or active link */
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    header nav a, .main-nav a, .nav-links a {
+      text-decoration: none !important;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      white-space: nowrap;
     }
-  }
-});
+    header nav a:hover, .main-nav a:hover, .nav-links a:hover,
+    header nav a[aria-current="page"], .main-nav a.is-active, .nav-links a.active {
+      border-bottom-color: currentColor;
+    }
+    header nav, .main-nav, .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 18px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const inPages = window.location.pathname.includes("/pages/");
+    const prefix = inPages ? "" : "pages/";
+    const nav = document.querySelector("#main-nav, .main-nav, header nav ul, .nav-links, header nav");
+    if (!nav) return;
+
+    // Remove any previously injected duplicate/joined links
+    nav.querySelectorAll('[data-craftora-nav="1"]').forEach(el => el.remove());
+
+    const links = [
+      { label: "Account", href: `${prefix}customer-dashboard.html` },
+      { label: "Checkout", href: `${prefix}checkout.html` }
+    ];
+
+    links.forEach(({ label, href }) => {
+      if (nav.querySelector(`a[href$="${href.split("/").pop()}"]`)) return;
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      a.dataset.craftoraNav = "1";
+      a.style.marginLeft = "8px";
+      if (window.location.pathname.endsWith(href.split("/").pop())) {
+        a.setAttribute("aria-current", "page");
+      }
+      if (nav.tagName === "UL") {
+        const li = document.createElement("li");
+        li.dataset.craftoraNav = "1";
+        li.appendChild(a);
+        nav.appendChild(li);
+      } else {
+        nav.appendChild(a);
+      }
+    });
+  });
+})();
