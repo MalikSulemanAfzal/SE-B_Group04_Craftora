@@ -18,6 +18,30 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/member-4-pages.css">
+/* Craftora Cart Guard */
+
+<script>
+(() => {
+  try {
+    const keys = Object.keys(localStorage).filter(k => /cart/i.test(k));
+    keys.forEach(k => {
+      const raw = localStorage.getItem(k);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter(item => {
+          if (!item) return false;
+          const id = item.id ?? item.productId ?? item.slug;
+          return id !== undefined && id !== null && String(id) !== "undefined" && String(id).trim() !== "";
+        });
+        if (cleaned.length !== parsed.length) {
+          localStorage.setItem(k, JSON.stringify(cleaned));
+        }
+      }
+    });
+  } catch (e) {}
+})();
+</script>
 </head>
 <body data-page="checkout">
 
