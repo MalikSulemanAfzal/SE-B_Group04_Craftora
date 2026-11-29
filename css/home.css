@@ -1317,3 +1317,25 @@ h1, h2, h3, h4 {
     flex-direction: column;
   }
 }
+
+@media (max-width: 768px) {
+  button.wishlist-btn,
+  .wishlist-btn,
+  [data-wishlist-id] {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 6 !important;
+  }
+}

@@ -443,35 +443,66 @@ document.addEventListener("click", (e) => {
       overflow-x: hidden;
     }
     @media (max-width: 768px) {
-      header nav, .main-nav, .nav-links {
-        flex-wrap: wrap !important;
-        gap: 10px !important;
-      }
-      [class*="grid"], .products-grid, .artisan-grid, .artisans-grid, .cards-grid,
-      [class*="catalog"] > div, [class*="directory"] > div {
+      .products-grid,
+      .product-grid,
+      .marketplace-grid,
+      .artisan-grid,
+      .artisans-grid,
+      .directory-grid,
+      .categories-grid,
+      .featured-grid,
+      .cards-grid {
+        display: grid !important;
         grid-template-columns: 1fr !important;
         gap: 16px !important;
       }
-      [class*="card"], .product-card, .artisan-card {
-        min-width: 0 !important;
-        max-width: 100% !important;
-        overflow: hidden;
+
+      .product-card,
+      .artisan-card,
+      .product-card-media,
+      .product-media {
+        position: relative !important;
       }
-      [class*="card"] *, .product-card *, .artisan-card * {
-        min-width: 0 !important;
-        max-width: 100% !important;
-        word-break: break-word;
-        overflow-wrap: anywhere;
+
+      button.wishlist-btn,
+      .wishlist-btn,
+      [data-wishlist-id] {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: none !important;
+        z-index: 6 !important;
+        line-height: 1 !important;
+        font-size: 16px !important;
       }
-      .product-card button, .product-card .btn, .product-card a[class*="btn"],
-      [class*="card-actions"], [class*="action-row"] {
+
+      .product-card-actions,
+      .card-actions {
+        display: flex !important;
         flex-wrap: wrap !important;
         gap: 8px !important;
-        width: 100% !important;
       }
-      .product-card button, .product-card .btn {
-        white-space: normal !important;
-        text-align: center;
+
+      .product-card-actions > button:not(.wishlist-btn),
+      .product-card-actions > a:not(.wishlist-btn),
+      .card-actions > button:not(.wishlist-btn),
+      .card-actions > a:not(.wishlist-btn) {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
       }
     }
   `;
