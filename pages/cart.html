@@ -4,51 +4,258 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shopping Cart | Craftora</title>
+
+  <!-- Typography: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <!-- Shared stylesheet used across all Craftora pages -->
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /* ==========================================================================
        Craftora - Shopping Cart Page Styles
+       Aligned with Craftora's Forest Green (#24483F) & Warm Ivory (#F7F4ED) theme
        ========================================================================== */
     :root {
-      --color-warm-tint: #f1e9df;
-      --color-success: #1f6f43;
-      --color-success-bg: #eaf6ef;
-      --color-success-border: #b7e1c7;
-      --color-error: #b42318;
-      --color-error-bg: #fef3f2;
-      --color-error-border: #fecdca;
-      --shadow-sm: 0 2px 8px rgba(44, 38, 35, 0.06);
-      --shadow-md: 0 8px 24px rgba(44, 38, 35, 0.08);
+      --color-primary: #24483F;
+      --color-primary-dark: #1B3730;
+      --color-teal: #38665C;
+      --color-accent: #BC6848;
+      --color-accent-dark: #9D5236;
+      --color-gold: #B99A5B;
+      --color-bg: #F7F4ED;
+      --color-surface: #FFFFFF;
+      --color-beige: #EEE9DF;
+      --color-warm-tint: #EEE9DF;
+      --color-text: #252A27;
+      --color-muted: #72766F;
+      --color-border: #E2DED4;
+      --color-success: #287A52;
+      --color-success-bg: #EAF6EF;
+      --color-success-border: #B7E1C7;
+      --color-error: #B23A35;
+      --color-error-bg: #FDF2F1;
+      --color-error-border: #F2C6C4;
+
+      --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      --max-width: 1200px;
+      --radius-sm: 6px;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(37, 42, 39, 0.06);
+      --shadow-md: 0 10px 28px rgba(37, 42, 39, 0.09);
+      --shadow-lg: 0 20px 44px rgba(37, 42, 39, 0.14);
+      --transition: 0.22s ease;
     }
 
-    /* Header utility pills for Wishlist & Cart */
-    .nav-utility-link {
+    body {
+      font-family: var(--font-body) !important;
+      font-size: 16px !important;
+      line-height: 1.65 !important;
+      color: var(--color-text) !important;
+      background-color: var(--color-bg) !important;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading) !important;
+      color: var(--color-primary);
+      line-height: 1.25;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-inline: 1.25rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      font-size: 0.84rem;
+      border-bottom: 1px solid rgba(185, 154, 91, 0.3);
+    }
+
+    .announcement-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+      padding: 0.52rem 0;
+    }
+
+    .announcement-text strong {
+      color: var(--color-gold);
+      font-weight: 600;
+    }
+
+    .announcement-link {
+      color: var(--color-gold);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .announcement-link:hover {
+      color: #FFFFFF;
+    }
+
+    /* Sticky Header & Navbar */
+    .site-header {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.6rem;
+      font-family: var(--font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      text-decoration: none;
     }
 
-    .nav-count-badge {
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--color-primary);
+      color: var(--color-gold);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 1.35rem;
-      height: 1.35rem;
-      padding: 0 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      margin-inline: auto;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+    }
+
+    .nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--color-text);
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .icon-counter-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 0.45rem !important;
+      padding: 0.48rem 0.78rem !important;
+      border-radius: 999px !important;
+      background-color: var(--color-bg) !important;
+      border: 1px solid var(--color-border) !important;
+      font-size: 0.86rem !important;
+      font-weight: 600 !important;
+      color: var(--color-primary) !important;
+      cursor: pointer !important;
+      transition: border-color var(--transition), background-color var(--transition) !important;
+      line-height: 1 !important;
+      text-decoration: none !important;
+    }
+
+    .icon-counter-btn:hover,
+    .icon-counter-btn.is-active {
+      border-color: var(--color-primary) !important;
+      background-color: var(--color-beige) !important;
+      color: var(--color-primary) !important;
+    }
+
+    .icon-counter-btn svg {
+      width: 17px !important;
+      height: 17px !important;
+      flex-shrink: 0 !important;
+      stroke: currentColor !important;
+    }
+
+    .counter-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
       border-radius: 999px;
-      background-color: var(--color-primary);
-      color: #ffffff;
+      background-color: var(--color-accent);
+      color: #FFFFFF;
       font-size: 0.75rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       line-height: 1;
     }
 
+    .nav-toggle {
+      display: none;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.68rem;
+      font-size: 1.2rem;
+      line-height: 1;
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
     /* Breadcrumb Navigation */
-    .breadcrumb-bar {
-      background-color: var(--color-surface);
-      border-bottom: 1px solid var(--color-border);
-      padding: 0.85rem 0;
+    .breadcrumb-nav {
+      padding: 1.25rem 0 0.5rem;
     }
 
     .breadcrumb-list {
@@ -56,7 +263,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--color-muted);
     }
 
@@ -71,9 +278,15 @@
       color: var(--color-border);
     }
 
+    .breadcrumb-list a {
+      color: var(--color-teal);
+      transition: color var(--transition);
+    }
+
     .breadcrumb-list a:hover {
       color: var(--color-primary);
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .breadcrumb-list [aria-current="page"] {
@@ -83,7 +296,7 @@
 
     /* Page Header / Shopping Cart Heading */
     .cart-page-section {
-      padding: 2.25rem 0 3.5rem;
+      padding: 0.75rem 0 4rem;
     }
 
     .cart-header {
@@ -92,21 +305,21 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.15rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--color-border);
     }
 
     .cart-heading {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-size: clamp(2rem, 3.8vw, 2.65rem);
       line-height: 1.2;
-      color: var(--color-text);
+      color: var(--color-primary);
     }
 
     .cart-subheading {
       color: var(--color-muted);
-      font-size: 0.96rem;
-      margin-top: 0.25rem;
+      font-size: 1rem;
+      margin-top: 0.35rem;
     }
 
     /* Buttons */
@@ -115,21 +328,23 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      background-color: var(--color-primary);
-      color: #ffffff;
-      border: none;
+      background-color: var(--color-primary) !important;
+      color: #ffffff !important;
+      border: 1.5px solid var(--color-primary) !important;
       padding: 0.78rem 1.45rem;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.2s ease, opacity 0.2s ease;
+      transition: background-color var(--transition), border-color var(--transition), opacity var(--transition), box-shadow var(--transition);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background-color: var(--color-primary-dark);
+      background-color: var(--color-teal) !important;
+      border-color: var(--color-teal) !important;
+      box-shadow: var(--shadow-sm);
     }
 
     .btn-primary:disabled {
@@ -142,23 +357,23 @@
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      background-color: var(--color-surface);
-      color: var(--color-text);
-      border: 1px solid var(--color-border);
+      background-color: transparent !important;
+      color: var(--color-primary) !important;
+      border: 1.5px solid var(--color-primary) !important;
       padding: 0.72rem 1.25rem;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       font-weight: 600;
       font-size: 0.95rem;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
     }
 
     .btn-secondary:hover {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-      background-color: #fdfaf7;
+      border-color: var(--color-primary) !important;
+      color: #ffffff !important;
+      background-color: var(--color-primary) !important;
     }
 
     /* Two-column Cart Layout */
@@ -449,21 +664,21 @@
     .discount-input:focus {
       outline: none;
       border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(156, 74, 43, 0.15);
+      box-shadow: 0 0 0 3px rgba(36, 72, 63, 0.14);
     }
 
     .btn-apply-discount {
       padding: 0.62rem 1rem;
-      border-radius: var(--radius);
-      border: 1px solid var(--color-primary);
-      background-color: var(--color-warm-tint);
-      color: var(--color-primary-dark);
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-primary);
+      background-color: var(--color-beige);
+      color: var(--color-primary);
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color var(--transition), color var(--transition);
     }
 
     .btn-apply-discount:hover {
@@ -621,7 +836,7 @@
       position: fixed;
       right: 1.25rem;
       bottom: 1.25rem;
-      z-index: 200;
+      z-index: 1000;
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
@@ -633,11 +848,14 @@
     .toast {
       pointer-events: auto;
       padding: 0.9rem 1rem;
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       border: 1px solid var(--color-border);
-      background-color: var(--color-surface);
-      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--color-gold);
+      background-color: var(--color-primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
       font-size: 0.92rem;
+      font-weight: 500;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -646,15 +864,17 @@
     }
 
     .toast--success {
-      background-color: var(--color-success-bg);
-      border-color: var(--color-success-border);
-      color: var(--color-success);
+      background-color: var(--color-success);
+      border-color: var(--color-success);
+      border-left-color: #ffffff;
+      color: #ffffff;
     }
 
     .toast--error {
-      background-color: var(--color-error-bg);
-      border-color: var(--color-error-border);
-      color: var(--color-error);
+      background-color: var(--color-error);
+      border-color: var(--color-error);
+      border-left-color: #ffffff;
+      color: #ffffff;
     }
 
     .toast-close {
@@ -664,7 +884,7 @@
       font-size: 1.1rem;
       line-height: 1;
       cursor: pointer;
-      opacity: 0.75;
+      opacity: 0.85;
     }
 
     .toast-close:hover {
@@ -698,6 +918,86 @@
       border: 0;
     }
 
+    /* Shared Forest Green Footer */
+    .site-footer {
+      background-color: var(--color-primary) !important;
+      color: var(--color-bg) !important;
+      border-top: 1px solid rgba(185, 154, 91, 0.3) !important;
+      padding: 3.75rem 0 1.75rem !important;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 2.25rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(226, 222, 212, 0.2);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 0.65rem;
+      text-decoration: none;
+    }
+
+    .footer-text {
+      color: rgba(247, 244, 237, 0.82);
+      font-size: 0.92rem;
+      max-width: 34ch;
+    }
+
+    .footer-heading {
+      font-family: var(--font-body) !important;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold) !important;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a {
+      color: rgba(247, 244, 237, 0.86) !important;
+      transition: color var(--transition);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-gold) !important;
+    }
+
+    .footer-disclosure {
+      margin-top: 1rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(185, 154, 91, 0.35);
+      font-size: 0.82rem;
+      color: var(--color-beige);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.4rem;
+      font-size: 0.85rem;
+      color: rgba(247, 244, 237, 0.78);
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 900px) {
       .cart-layout {
@@ -706,6 +1006,46 @@
 
       .order-summary-card {
         position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        order: 3;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .header-actions {
+        margin-left: auto;
+        order: 2;
+      }
+
+      .site-nav {
+        display: none;
+        width: 100%;
+        order: 4;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .site-nav.open {
+        display: block;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.7rem;
       }
     }
 
@@ -727,73 +1067,116 @@
         padding-top: 0.75rem;
         border-top: 1px solid var(--color-border);
       }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .icon-counter-btn .counter-label {
+        display: none;
+      }
+
+      .announcement-inner {
+        justify-content: center;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= SHARED HEADER ================= -->
+  <!-- ================= ANNOUNCEMENT STRIP ================= -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <strong>Heritage Dispatch:</strong> Complimentary insured delivery across Pakistan on orders above PKR 5,000.
+      </p>
+      <a href="marketplace.html" class="announcement-link">Browse Marketplace &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED STICKY NAVBAR ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../index.html" class="brand-logo">Craftora</a>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        &#9776;
-      </button>
+      <a href="../index.html" class="brand-logo" aria-label="Craftora Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L20 8.5V15.5L12 21L4 15.5V8.5L12 3Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>Craftora</span>
+      </a>
 
       <nav id="main-nav" class="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="products.html" class="nav-link">Products</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-          <li>
-            <a href="wishlist.html" class="nav-link nav-utility-link">
-              Wishlist <span id="nav-wishlist-count" class="nav-count-badge">0</span>
-            </a>
-          </li>
-          <li>
-            <a href="cart.html" class="nav-link nav-utility-link active" aria-current="page">
-              Cart <span id="nav-cart-count" class="nav-count-badge">0</span>
-            </a>
-          </li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+          <li><a href="artisan-directory.html" class="nav-link">Artisans</a></li>
+          <li><a href="../index.html#brand-story" class="nav-link">Our Story</a></li>
+          <li><a href="../index.html#newsletter-section" class="nav-link">Journal</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" id="header-wishlist-btn" class="icon-counter-btn" aria-label="View Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="counter-label">Wishlist</span>
+          <span id="nav-wishlist-count" class="counter-badge js-wishlist-count">0</span>
+        </a>
+
+        <a href="cart.html" id="header-cart-btn" class="icon-counter-btn is-active" aria-current="page" aria-label="View Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="counter-label">Bag</span>
+          <span id="nav-cart-count" class="counter-badge js-cart-count">0</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          &#9776;
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ================= BREADCRUMB NAVIGATION ================= -->
-  <div class="breadcrumb-bar">
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="site-main">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <ol class="breadcrumb-list">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="products.html">Products</a></li>
+          <li><a href="marketplace.html">Marketplace</a></li>
           <li aria-current="page">Shopping Cart</li>
         </ol>
       </nav>
-    </div>
-  </div>
 
-  <!-- ================= MAIN CONTENT ================= -->
-  <main class="site-main">
+    </div>
+
     <section class="cart-page-section" aria-labelledby="cart-heading">
       <div class="container">
 
         <!-- Shopping Cart Heading -->
         <div class="cart-header">
           <div>
+            <span class="section-eyebrow">Your Shopping Bag</span>
             <h1 id="cart-heading" class="cart-heading">Shopping Cart</h1>
             <p id="cart-item-count-text" class="cart-subheading">Loading your handcrafted items...</p>
           </div>
 
-          <a href="products.html" class="btn-secondary">Continue Shopping</a>
+          <a href="marketplace.html" class="btn-secondary">Continue Shopping</a>
         </div>
 
         <!-- Empty-Cart State -->
@@ -811,8 +1194,8 @@
             discover handmade pottery, woodwork, and woven textiles.
           </p>
           <div class="empty-cart-actions">
-            <a href="products.html" class="btn-primary">Continue Shopping</a>
-            <a href="artisan-profile.html?id=a001" class="btn-secondary">Explore Featured Artisans</a>
+            <a href="marketplace.html" class="btn-primary">Continue Shopping</a>
+            <a href="artisan-directory.html" class="btn-secondary">Explore Featured Artisans</a>
           </div>
         </section>
 
@@ -824,7 +1207,7 @@
             <div id="cart-items-list" class="cart-items-list" role="list" aria-label="Shopping cart items"></div>
 
             <div class="cart-list-footer">
-              <a href="products.html" class="btn-secondary">&larr; Continue Shopping</a>
+              <a href="marketplace.html" class="btn-secondary">&larr; Continue Shopping</a>
             </div>
           </div>
 
@@ -887,7 +1270,7 @@
               <button type="button" id="proceed-checkout-btn" class="btn-primary">
                 Proceed to Checkout
               </button>
-              <a href="products.html" class="btn-secondary">Continue Shopping</a>
+              <a href="marketplace.html" class="btn-secondary">Continue Shopping</a>
             </div>
           </aside>
 
@@ -901,26 +1284,58 @@
 
   <!-- ================= SHARED FOOTER ================= -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Craftora</strong>
-        <p>Supporting local craftsmanship and handmade quality.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-name">Craftora</a>
+          <p class="footer-text">
+            A curated marketplace celebrating authentic Pakistani handicrafts, independent maker workshops, and timeless regional artistry.
+          </p>
+          <p class="footer-disclosure">
+            <strong>AI Image Disclosure:</strong> Images on this website were generated using Google Antigravity.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Homepage</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="artisan-directory.html">Artisan Directory</a></li>
+            <li><a href="product-details.html?id=p001">Featured Product (p001)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Craft Categories</h3>
+          <ul class="footer-links">
+            <li><a href="marketplace.html?category=pottery-ceramics">Multani Blue Pottery</a></li>
+            <li><a href="marketplace.html?category=handwoven-textiles">Ajrak &amp; Swati Textiles</a></li>
+            <li><a href="marketplace.html?category=wooden-handicrafts">Chiniot Woodwork</a></li>
+            <li><a href="marketplace.html?category=leather-crafts">Traditional Leather Khussa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Demo Info</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html#brand-story">Brand Heritage</a></li>
+            <li><a href="../index.html#newsletter-section">Newsletter (Demo)</a></li>
+            <li><span>Artisan profiles marked a001–a006 are fictional demo profiles.</span></li>
+            <li><span>Currency: Pakistani Rupee (PKR)</span></li>
+          </ul>
+        </div>
       </div>
 
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <ul class="footer-links">
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <p class="footer-copy">&copy; 2026 Craftora. All rights reserved.</p>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Craftora — SE-B Group 04 Academic Project. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Images on this website were generated using Google Antigravity</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Shared JavaScript file -->
+  <!-- Shared JavaScript files -->
+  <script src="../js/data.js" defer></script>
   <script src="../js/main.js" defer></script>
 
   <!-- Page-specific JavaScript for Shopping Cart -->
@@ -1074,17 +1489,23 @@
           const id = String(rawItem.id ?? rawItem.productId ?? rawItem.name ?? "").trim();
           if (!id) return;
 
+          const dataApi = window.CraftoraData;
+          const sharedProduct = dataApi && typeof dataApi.getProductById === "function" ? dataApi.getProductById(id) : null;
           const catalogProduct = PRODUCT_CATALOG[id] || null;
-          const artisanId = rawItem.artisanId || (catalogProduct ? catalogProduct.artisanId : "");
+          const artisanId = rawItem.artisanId || (sharedProduct ? sharedProduct.artisanId : (catalogProduct ? catalogProduct.artisanId : ""));
           const catalogArtisan = artisanId ? ARTISAN_CATALOG[artisanId] : null;
+          const sharedArtisan =
+            artisanId && dataApi && typeof dataApi.getArtisanById === "function" ? dataApi.getArtisanById(artisanId) : null;
 
           const variant = getItemVariant(rawItem);
           const key = getItemCompositeKey(id, variant);
-          const price = parsePrice(rawItem.price ?? rawItem.unitPrice ?? 0);
+          const price = parsePrice(rawItem.price ?? rawItem.unitPrice ?? (sharedProduct ? sharedProduct.price : 0));
           const quantity = parsePositiveQuantity(rawItem.quantity ?? rawItem.qty ?? 1);
           const maxStock =
             Number(rawItem.stock) > 0
               ? Number(rawItem.stock)
+              : sharedProduct && Number(sharedProduct.stock) > 0
+                ? Number(sharedProduct.stock)
               : catalogProduct && catalogProduct.stock > 0
                 ? catalogProduct.stock
                 : null;
@@ -1097,29 +1518,35 @@
             return;
           }
 
+          const rawImg = typeof rawItem.image === "string" ? rawItem.image.trim() : (typeof rawItem.imageUrl === "string" ? rawItem.imageUrl.trim() : "");
+          const resolvedSharedImg =
+            !rawImg && sharedProduct && dataApi && typeof dataApi.resolveAssetPath === "function"
+              ? dataApi.resolveAssetPath(sharedProduct.image)
+              : "";
+
           const item = {
             ...rawItem,
             id,
-            name: String(rawItem.name || "Handcrafted Artisan Piece").trim(),
+            name: String(rawItem.name || (sharedProduct ? sharedProduct.name : "Handcrafted Artisan Piece")).trim(),
             artisanId,
             artisanName: String(
-              rawItem.artisanName || rawItem.artisan || (catalogArtisan ? catalogArtisan.name : "Craftora Artisan")
+              rawItem.artisanName || rawItem.artisan || (sharedProduct ? sharedProduct.artisanName : "") || (sharedArtisan ? sharedArtisan.name : "") || (catalogArtisan ? catalogArtisan.name : "Craftora Artisan")
             ).trim(),
             studioName: String(
               rawItem.studioName || rawItem.artisanStudio || (catalogArtisan ? catalogArtisan.studioName : "")
             ).trim(),
             artisanLocation: String(
-              rawItem.artisanLocation || (catalogArtisan ? catalogArtisan.location : "")
+              rawItem.artisanLocation || (sharedProduct ? sharedProduct.origin : "") || (sharedArtisan ? sharedArtisan.city : "") || (catalogArtisan ? catalogArtisan.location : "")
             ).trim(),
             variant,
             price,
             quantity: maxStock ? Math.min(quantity, maxStock) : quantity,
             maxStock,
-            image: typeof rawItem.image === "string" ? rawItem.image.trim() : (typeof rawItem.imageUrl === "string" ? rawItem.imageUrl.trim() : ""),
+            image: rawImg || resolvedSharedImg,
             motif: rawItem.motif || (catalogProduct ? catalogProduct.motif : "kettle"),
             palette: Array.isArray(rawItem.palette) && rawItem.palette.length >= 3
               ? rawItem.palette
-              : (catalogProduct ? catalogProduct.palette : ["#f1e9df", "#9c4a2b", "#6e3521"]),
+              : (catalogProduct ? catalogProduct.palette : ["#EEE9DF", "#24483F", "#BC6848"]),
             itemKey: key
           };
 
@@ -1232,13 +1659,14 @@
 
         const totalCartQty = cartItems.reduce((sum, item) => sum + parsePositiveQuantity(item.quantity), 0);
 
-        const wishlistBadge = document.getElementById("nav-wishlist-count");
-        const cartBadge = document.getElementById("nav-cart-count");
+        document.querySelectorAll(".js-wishlist-count, #nav-wishlist-count").forEach((el) => {
+          el.textContent = String(wishlist.length);
+        });
+        document.querySelectorAll(".js-cart-count, #nav-cart-count").forEach((el) => {
+          el.textContent = String(totalCartQty);
+        });
+
         const cartHeadingSubtitle = document.getElementById("cart-item-count-text");
-
-        if (wishlistBadge) wishlistBadge.textContent = String(wishlist.length);
-        if (cartBadge) cartBadge.textContent = String(totalCartQty);
-
         if (cartHeadingSubtitle) {
           if (totalCartQty === 0) {
             cartHeadingSubtitle.textContent = "Your cart currently has 0 items.";
@@ -1392,7 +1820,7 @@
         if (item.id && !item.id.includes(" ")) {
           const titleLink = document.createElement("a");
           const artisanQuery = item.artisanId ? `&artisan=${encodeURIComponent(item.artisanId)}` : "";
-          titleLink.href = `product-detail.html?id=${encodeURIComponent(item.id)}${artisanQuery}`;
+          titleLink.href = `product-details.html?id=${encodeURIComponent(item.id)}${artisanQuery}`;
           titleLink.textContent = item.name;
           titleEl.appendChild(titleLink);
         } else {
