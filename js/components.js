@@ -86,7 +86,7 @@
               &#9825; Wishlist <span id="wishlist-badge" class="badge-count">${wishlistCount}</span>
             </a>
             <a href="${base}pages/cart.html" class="icon-link" aria-label="Shopping cart">
-              Cart <span id="cart-badge" class="badge-count">${cartCount}</span>
+              Bag <span id="cart-badge" class="badge-count">${cartCount}</span>
             </a>
           </div>
         </nav>
