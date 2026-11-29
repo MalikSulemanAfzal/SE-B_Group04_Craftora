@@ -1,29 +1,19 @@
 
 /* Craftora Guard: strip undefined/empty product entries */
 (() => {
-  const isValidEntry = (item) => {
-    if (!item || typeof item !== "object") return false;
-    const pid = item.productId ?? item.id ?? item.product?.id;
-    return pid !== undefined && pid !== null && String(pid).trim() !== "" && String(pid).toLowerCase() !== "undefined";
-  };
   try {
-    Object.keys(localStorage).forEach((k) => {
-      if (/cart|checkout|craftora/i.test(k)) {
-        const raw = localStorage.getItem(k);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          const cleaned = parsed.filter(isValidEntry);
-          if (cleaned.length !== parsed.length) localStorage.setItem(k, JSON.stringify(cleaned));
-        } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
-          const cleanedItems = parsed.items.filter(isValidEntry);
-          if (cleanedItems.length !== parsed.items.length) {
-            parsed.items = cleanedItems;
-            localStorage.setItem(k, JSON.stringify(parsed));
-          }
+    const raw = localStorage.getItem("craftora_cart");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const cleaned = parsed.filter(
+          (item) => item && item.productId && String(item.productId) !== "undefined" && Number(item.quantity) > 0
+        );
+        if (cleaned.length !== parsed.length) {
+          localStorage.setItem("craftora_cart", JSON.stringify(cleaned));
         }
       }
-    });
+    }
   } catch (e) {}
 })();
 
