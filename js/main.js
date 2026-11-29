@@ -353,3 +353,53 @@
     showToast: showToast
   };
 })(window);
+
+/* Direct navigation to Wishlist and Shopping Bag pages from header buttons */
+document.addEventListener("click", (e) => {
+  const wishBtn = e.target.closest("#header-wishlist-btn");
+  if (wishBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "wishlist.html" : "pages/wishlist.html";
+    return;
+  }
+
+  const cartBtn = e.target.closest("#header-cart-btn");
+  if (cartBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "cart.html" : "pages/cart.html";
+  }
+}, true);
+
+/* Ensure Member 4 Customer Dashboard & Checkout links appear in header navigation across all pages */
+document.addEventListener("DOMContentLoaded", () => {
+  const inPages = window.location.pathname.includes("/pages/");
+  const prefix = inPages ? "" : "pages/";
+  const nav = document.querySelector("#main-nav, .main-nav, header nav ul, .nav-links");
+  if (nav && !nav.querySelector('a[href*="customer-dashboard.html"]')) {
+    const dashLink = document.createElement("a");
+    dashLink.href = `${prefix}customer-dashboard.html`;
+    dashLink.textContent = "Account";
+    dashLink.className = nav.querySelector("a")?.className || "";
+
+    const checkoutLink = document.createElement("a");
+    checkoutLink.href = `${prefix}checkout.html`;
+    checkoutLink.textContent = "Checkout";
+    checkoutLink.className = nav.querySelector("a")?.className || "";
+
+    if (nav.tagName === "UL") {
+      const li1 = document.createElement("li");
+      li1.appendChild(dashLink);
+      const li2 = document.createElement("li");
+      li2.appendChild(checkoutLink);
+      nav.appendChild(li1);
+      nav.appendChild(li2);
+    } else {
+      nav.appendChild(dashLink);
+      nav.appendChild(checkoutLink);
+    }
+  }
+});
