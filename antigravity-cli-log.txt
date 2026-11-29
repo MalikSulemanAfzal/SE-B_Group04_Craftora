@@ -1,0 +1,166 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261128182858
+Username: USER_DEAD\itsda
+RunAs User: USER_DEAD\itsda
+Configuration Name: 
+Machine: USER_DEAD (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell
+Process ID: 66996
+PSVersion: 5.1.26100.9168
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9168
+BuildVersion: 10.0.26100.9168
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is antigravity-cli-log.txt
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> antigravity
+antigravity : The term 'antigravity' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ antigravity
++ ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (antigravity:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+antigravity : The term 'antigravity' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is correct and
+try again.
+At line:1 char:1
++ antigravity
++ ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (antigravity:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> $ag = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Filter "antigravity*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> if (-not $ag) { $ag = Get-ChildItem "$env:USERPROFILE" -Filter "antigravity*.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> & $ag
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> antigravity
+antigravity : The term 'antigravity' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ antigravity
++ ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (antigravity:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+antigravity : The term 'antigravity' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is correct and
+try again.
+At line:1 char:1
++ antigravity
++ ~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (antigravity:String) [], Com
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> agy
+agy : The term 'agy' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ agy
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (agy:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+agy : The term 'agy' is not recognized as the name of a cmdlet, function,
+script file, or operable program. Check the spelling of the name, or if a
+path was included, verify that the path is correct and try again.
+At line:1 char:1
++ agy
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (agy:String) [], CommandNotF
+   oundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> $ag; Get-ChildItem (Split-Path $ag) -Recurse -Include *.cmd,*.exe | Select-Object FullName
+C:\Users\itsda\AppData\Local\Programs\antigravity\Antigravity.exe
+
+FullName
+--------
+C:\Users\itsda\AppData\Local\Programs\antigravity\resources\bin\language...
+C:\Users\itsda\AppData\Local\Programs\antigravity\resources\elevate.exe
+C:\Users\itsda\AppData\Local\Programs\antigravity\Antigravity.exe
+C:\Users\itsda\AppData\Local\Programs\antigravity\Uninstall Antigravity.exe
+
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> & "C:\Users\itsda\AppData\Local\Programs\antigravity\Antigravity.exe" --help
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> agy-node --help
+agy-node : The term 'agy-node' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ agy-node --help
++ ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (agy-node:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+agy-node : The term 'agy-node' is not recognized as the name of a cmdlet,
+function, script file, or operable program. Check the spelling of the
+name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ agy-node --help
++ ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (agy-node:String) [], Comman
+   dNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> & "$env:APPDATA\npm\agy-node.cmd" --help
+& : The term 'C:\Users\itsda\AppData\Roaming\npm\agy-node.cmd' is not recognized as the name of a cmdlet, function, 
+script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is 
+correct and try again.
+At line:1 char:3
++ & "$env:APPDATA\npm\agy-node.cmd" --help
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\itsda\...pm\agy-node.cmd:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+& : The term 'C:\Users\itsda\AppData\Roaming\npm\agy-node.cmd' is not
+recognized as the name of a cmdlet, function, script file, or operable
+program. Check the spelling of the name, or if a path was included, verify
+that the path is correct and try again.
+At line:1 char:3
++ & "$env:APPDATA\npm\agy-node.cmd" --help
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\itsda\...pm\agy-no
+   de.cmd:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> $cmd = (Get-Command agy-node).Source; $cmd; Get-Content $cmd
+Get-Command : The term 'agy-node' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:9
++ $cmd = (Get-Command agy-node).Source; $cmd; Get-Content $cmd
++         ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (agy-node:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+Get-Command : The term 'agy-node' is not recognized as the name of a
+cmdlet, function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is correct and
+try again.
+At line:1 char:9
++ $cmd = (Get-Command agy-node).Source; $cmd; Get-Content $cmd
++         ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (agy-node:String) [Get-Comma
+   nd], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShel
+   l.Commands.GetCommandCommand
+
+PS C:\Users\itsda\Documents\GitHub\SE-B_Group04_Craftora> TerminatingError(Get-Content): "Cannot bind argument to parameter 'Path' because it is null."
+Get-Content : Cannot bind argument to parameter 'Path' because it is null.
+At line:1 char:57
++ $cmd = (Get-Command agy-node).Source; $cmd; Get-Content $cmd
++                                                         ~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Content], ParameterBindingValidationException
+    + FullyQualifiedErrorId : 
+ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.GetContentCommand
+Get-Content : Cannot bind argument to parameter 'Path' because it is null.
+At line:1 char:57
++ $cmd = (Get-Command agy-node).Source; $cmd; Get-Content $cmd
++                                                         ~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-Content], ParameterBin
+   dingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllow
+   ed,Microsoft.PowerShell.Commands.GetContentCommand
+
