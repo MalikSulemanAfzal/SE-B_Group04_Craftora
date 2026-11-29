@@ -42,6 +42,71 @@
   } catch (e) {}
 })();
 </script>
+<style>
+
+/* Craftora Layout & Checkout Fixes */
+.delivery-options, .payment-options,
+[class*="delivery"] .grid, [class*="payment"] .grid,
+[class*="delivery-method"], [class*="payment-method"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[class*="delivery"] *, [class*="payment"] *,
+[class*="delivery-method"] *, [class*="payment-method"] * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+</style>
+
+<script>
+(() => {
+  const cleanUndefinedMsgs = () => {
+    document.querySelectorAll("p, div, li, span").forEach(el => {
+      if (el.children.length === 0 && /Product\s+["']?undefined["']?\s+is no longer available in the catalog/i.test(el.textContent || "")) {
+        const box = el.closest('[class*="alert"], [class*="error"], [class*="notice"], [class*="warning"], div') || el;
+        box.style.display = "none";
+      }
+    });
+  };
+
+  const cleanStorage = () => {
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (/cart|bag|order|checkout/i.test(k)) {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (Array.isArray(data)) {
+            const filtered = data.filter(x => {
+              if (!x) return false;
+              const val = typeof x === "string" ? x : (x.id ?? x.productId ?? x.slug ?? x.name);
+              return val !== undefined && val !== null && String(val).trim() !== "" && String(val).toLowerCase() !== "undefined";
+            });
+            if (filtered.length !== data.length) {
+              localStorage.setItem(k, JSON.stringify(filtered));
+            }
+          }
+        }
+      });
+    } catch (e) {}
+  };
+
+  cleanStorage();
+  document.addEventListener("DOMContentLoaded", () => {
+    cleanUndefinedMsgs();
+    const obs = new MutationObserver(cleanUndefinedMsgs);
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 </head>
 <body data-page="checkout">
 

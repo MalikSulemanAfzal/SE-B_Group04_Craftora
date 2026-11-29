@@ -18,6 +18,25 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/member-4-pages.css">
+
+<style id="craftora-hide-breadcrumb">
+  nav[aria-label*="breadcrumb" i], .breadcrumb, .breadcrumbs,
+  a[href*="index.html"] + span,
+  p:has(> a[href*="index.html"]) {
+    display: none !important;
+  }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("nav, div, p").forEach(el => {
+    const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (t === "Home / Customer Dashboard" && el.children.length <= 3) {
+      el.style.display = "none";
+    }
+  });
+});
+</script>
+
 </head>
 <body data-page="customer-dashboard">
 
