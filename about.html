@@ -4,34 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | Craftora</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/about.css">
 </head>
 <body>
 
-  <!-- ================= SHARED HEADER ================= -->
+  <!-- ================= ANNOUNCEMENT STRIP ================= -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <strong>Heritage Dispatch:</strong> Complimentary insured delivery across Pakistan on orders above PKR 5,000.
+      </p>
+      <a href="marketplace.html" class="announcement-link">Browse New Arrivals &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED STICKY NAVBAR ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-logo">Craftora</a>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        &#9776;
-      </button>
+      <a href="../index.html" class="brand-logo" aria-label="Craftora Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L20 8.5V15.5L12 21L4 15.5V8.5L12 3Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>Craftora</span>
+      </a>
 
       <nav id="main-nav" class="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+          <li><a href="artisan-directory.html" class="nav-link">Artisans</a></li>
           <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
           <li><a href="help.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="header-wishlist-btn"
+          class="icon-counter-btn"
+          aria-label="View Wishlist count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="counter-label">Wishlist</span>
+          <span class="counter-badge js-wishlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="header-cart-btn"
+          class="icon-counter-btn"
+          aria-label="View Shopping Bag count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="counter-label">Bag</span>
+          <span class="counter-badge js-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          &#9776;
+        </button>
+      </div>
     </div>
   </header>
 
@@ -232,7 +281,7 @@
               <h3>Amina Tariq</h3>
               <p class="artisan-craft">Pottery &amp; Ceramics</p>
               <p class="artisan-city">Multan, Punjab</p>
-              <a href="artisan-profile.html?id=amina-tariq" class="artisan-link">
+              <a href="artisan-profile.html?id=a001" class="artisan-link">
                 View Profile &rarr;
               </a>
             </div>
@@ -250,7 +299,7 @@
               <h3>Bilal Ahmed</h3>
               <p class="artisan-craft">Woodwork &amp; Carving</p>
               <p class="artisan-city">Chiniot, Punjab</p>
-              <a href="artisan-profile.html?id=bilal-ahmed" class="artisan-link">
+              <a href="artisan-profile.html?id=a003" class="artisan-link">
                 View Profile &rarr;
               </a>
             </div>
@@ -268,7 +317,7 @@
               <h3>Farah Siddiqui</h3>
               <p class="artisan-craft">Textiles &amp; Weaving</p>
               <p class="artisan-city">Hyderabad, Sindh</p>
-              <a href="artisan-profile.html?id=farah-siddiqui" class="artisan-link">
+              <a href="artisan-profile.html?id=a002" class="artisan-link">
                 View Profile &rarr;
               </a>
             </div>
@@ -285,7 +334,7 @@
           Discover one-of-a-kind pottery, woodwork, woven textiles, and handmade
           treasures crafted for everyday living.
         </p>
-        <a href="products.html" class="btn-primary">Explore Crafts</a>
+        <a href="marketplace.html" class="btn-primary">Explore Crafts</a>
       </div>
     </section>
 
@@ -293,26 +342,57 @@
 
   <!-- ================= SHARED FOOTER ================= -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Craftora</strong>
-        <p>Supporting local craftsmanship and handmade quality.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-name">Craftora</a>
+          <p class="footer-text">
+            A curated marketplace celebrating authentic Pakistani handicrafts, independent maker workshops, and timeless regional artistry.
+          </p>
+          <p class="footer-disclosure">
+            <strong>AI Image Disclosure:</strong> Images on this website were generated using Gemini.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Homepage</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="artisan-directory.html">Artisan Directory</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Craft Categories</h3>
+          <ul class="footer-links">
+            <li><a href="marketplace.html?category=pottery">Multani Blue Pottery</a></li>
+            <li><a href="marketplace.html?category=textiles">Ajrak &amp; Swati Textiles</a></li>
+            <li><a href="marketplace.html?category=woodcraft">Chiniot Woodwork</a></li>
+            <li><a href="marketplace.html?category=traditional-home-decor">Copperware &amp; Lamps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Info</h3>
+          <ul class="footer-links">
+            <li><a href="help.html">Help &amp; Contact</a></li>
+            <li><a href="product-management.html">Product Management</a></li>
+            <li><span>Artisan profiles marked a001–a006 are fictional demo profiles.</span></li>
+            <li><span>Currency: Pakistani Rupee (PKR)</span></li>
+          </ul>
+        </div>
       </div>
 
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="help.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <p class="footer-copy">&copy; 2026 Craftora. All rights reserved.</p>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Craftora — SE-B Group 04 Academic Project. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Images on this website were generated using Google Antigravity</p>
+      </div>
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
-  <script src="js/about.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/about.js" defer></script>
 </body>
 </html>

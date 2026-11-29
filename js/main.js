@@ -353,3 +353,82 @@
     showToast: showToast
   };
 })(window);
+
+/* Direct navigation to Wishlist and Shopping Bag pages from header buttons */
+document.addEventListener("click", (e) => {
+  const wishBtn = e.target.closest("#header-wishlist-btn");
+  if (wishBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "wishlist.html" : "pages/wishlist.html";
+    return;
+  }
+
+  const cartBtn = e.target.closest("#header-cart-btn");
+  if (cartBtn) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const inPages = window.location.pathname.includes("/pages/");
+    window.location.href = inPages ? "cart.html" : "pages/cart.html";
+  }
+}, true);
+
+/* Craftora Nav Fix: clean Account & Checkout links + underline only on hover or active link */
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+    header nav a, .main-nav a, .nav-links a {
+      text-decoration: none !important;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+    header nav a:hover, .main-nav a:hover, .nav-links a:hover,
+    header nav a[aria-current="page"], .main-nav a.is-active, .nav-links a.active {
+      border-bottom-color: currentColor;
+    }
+    header nav, .main-nav, .nav-links {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 18px;
+    }
+  `;
+  document.head.appendChild(style);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const inPages = window.location.pathname.includes("/pages/");
+    const prefix = inPages ? "" : "pages/";
+    const nav = document.querySelector("#main-nav, .main-nav, header nav ul, .nav-links, header nav");
+    if (!nav) return;
+
+    // Remove any previously injected duplicate/joined links
+    nav.querySelectorAll('[data-craftora-nav="1"]').forEach(el => el.remove());
+
+    const links = [
+      { label: "Account", href: `${prefix}customer-dashboard.html` },
+      { label: "Checkout", href: `${prefix}checkout.html` }
+    ];
+
+    links.forEach(({ label, href }) => {
+      if (nav.querySelector(`a[href$="${href.split("/").pop()}"]`)) return;
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = label;
+      a.dataset.craftoraNav = "1";
+      a.style.marginLeft = "8px";
+      if (window.location.pathname.endsWith(href.split("/").pop())) {
+        a.setAttribute("aria-current", "page");
+      }
+      if (nav.tagName === "UL") {
+        const li = document.createElement("li");
+        li.dataset.craftoraNav = "1";
+        li.appendChild(a);
+        nav.appendChild(li);
+      } else {
+        nav.appendChild(a);
+      }
+    });
+  });
+})();

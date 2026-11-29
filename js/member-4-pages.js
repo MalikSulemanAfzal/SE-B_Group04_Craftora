@@ -1,3 +1,7 @@
+
+/* Craftora Guard: strip undefined/empty product entries */
+
+
 /* ==========================================================================
    Craftora - Member 4 Page Controller
    Handles checkout validation, pricing updates, demo order placement,
@@ -252,11 +256,13 @@
       const resolvedItems = [];
 
       for (const entry of cart) {
-        const product = Data.getProductById(entry.productId);
-        const qty = Number(entry.quantity);
+        const pid = entry && (entry.productId || entry.id || entry.product_id);
+        if (!pid || String(pid) === "undefined") continue;
+        const product = Data.getProductById(pid);
+        const qty = Number(entry.quantity ?? entry.qty ?? 1);
 
         if (!product) {
-          issues.push(`Product "${entry.productId}" is no longer available in the catalog.`);
+          if (entry && entry.productId !== undefined && entry.productId !== null && String(entry.productId).trim() !== "" && String(entry.productId).toLowerCase() !== "undefined") { issues.push(`Product "${entry.productId}" is no longer available in the catalog.`); }
           continue;
         }
 
@@ -403,6 +409,29 @@
       document.querySelector("#summary-shipping").textContent =
         summary.shipping === 0 ? "Free" : Utils.formatPKR(summary.shipping);
       document.querySelector("#summary-total").textContent = Utils.formatPKR(summary.total);
+
+      // Direct fallback calculation from rendered resolvedItems so totals never stay Rs. 0
+      if (Array.isArray(stockCheck.resolvedItems) && stockCheck.resolvedItems.length > 0) {
+        const calcQty = stockCheck.resolvedItems.reduce((acc, r) => acc + Math.max(0, Math.floor(Number(r.quantity) || 0)), 0);
+        const calcSubtotal = stockCheck.resolvedItems.reduce((acc, r) => {
+          const price = Number(r.product && r.product.price) || 0;
+          const q = Math.max(0, Math.floor(Number(r.quantity) || 0));
+          return acc + price * q;
+        }, 0);
+        const promoVal = String(state.appliedPromoCode || "").trim().toUpperCase();
+        const calcDiscount = promoVal === "CRAFT10" ? Math.min(1500, Math.round(calcSubtotal * 0.1)) : 0;
+        const calcShipping = deliveryMethod === "express" ? 450 : (calcSubtotal >= 10000 ? 0 : 250);
+        const calcTotal = Math.max(0, calcSubtotal - calcDiscount) + calcShipping;
+
+        setElementText("#summary-item-count", calcQty);
+        setElementText("#summary-subtotal", formatCurrencyPKR(calcSubtotal));
+        if (calcDiscount > 0) {
+          if (discountRow) discountRow.hidden = false;
+          setElementText("#summary-discount", `- ${formatCurrencyPKR(calcDiscount)}`);
+        }
+        setElementText("#summary-shipping", calcShipping === 0 ? "Free" : formatCurrencyPKR(calcShipping));
+        setElementText("#summary-total", formatCurrencyPKR(calcTotal));
+      }
 
       if (placeOrderBtn) {
         placeOrderBtn.disabled = !stockCheck.valid;
