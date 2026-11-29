@@ -64,7 +64,7 @@
 
   function saveCart(cart) {
     const sanitized = Array.isArray(cart)
-      ? cart.filter((item) => item && item.productId && Number(item.quantity) > 0)
+      ? cart.filter((item) => (item && (item.productId || item.id || item.product_id) && String(item.productId || item.id || item.product_id) !== 'undefined' && Number(item.quantity || 1) > 0))
       : [];
     writeJSON(STORAGE_KEYS.CART, sanitized, "cart");
     return sanitized;

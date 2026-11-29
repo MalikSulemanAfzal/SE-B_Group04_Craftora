@@ -18,30 +18,7 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/member-4-pages.css">
-/* Craftora Cart Guard */
 
-<script>
-(() => {
-  try {
-    const keys = Object.keys(localStorage).filter(k => /cart/i.test(k));
-    keys.forEach(k => {
-      const raw = localStorage.getItem(k);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        const cleaned = parsed.filter(item => {
-          if (!item) return false;
-          const id = item.id ?? item.productId ?? item.slug;
-          return id !== undefined && id !== null && String(id) !== "undefined" && String(id).trim() !== "";
-        });
-        if (cleaned.length !== parsed.length) {
-          localStorage.setItem(k, JSON.stringify(cleaned));
-        }
-      }
-    });
-  } catch (e) {}
-})();
-</script>
 <style>
 
 /* Craftora Layout & Checkout Fixes */
@@ -108,40 +85,64 @@
 </script>
 
 
-<style id="craftora-legend-fix">
+
+
+
+
+<style id="craftora-checkout-polish">
+  /* Push 2. Delivery Method & 3. Demo Payment Method headings cleanly inside their white cards */
+  fieldset.checkout-card,
+  fieldset:has(> legend.checkout-card-title) {
+    padding-top: 24px !important;
+  }
   fieldset legend.checkout-card-title {
     float: none !important;
-    width: auto !important;
     display: block !important;
-    margin-bottom: 14px !important;
-    padding-top: 4px !important;
+    width: 100% !important;
+    position: relative !important;
+    top: 6px !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 !important;
     line-height: 1.35 !important;
   }
-  fieldset:has(> legend.checkout-card-title) {
-    padding-top: 18px !important;
+  /* Completely hide alert box when empty or only containing whitespace */
+  #checkout-stock-alert:empty,
+  #checkout-alert:empty,
+  .checkout-alert:empty,
+  [role="alert"]:empty {
+    display: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 </style>
-<script id="craftora-dom-cleaner">
-(() => {
-  const scrub = () => {
-    document.querySelectorAll("*").forEach((el) => {
-      if (el.children.length === 0) {
-        const txt = (el.textContent || "").trim();
-        if (/Product\s+["']?undefined["']?\s+is no longer available in the catalog/i.test(txt)) {
-          const container = el.closest("li, tr, .alert, .notice, .error-message, .validation-message, div") || el;
-          if (container && container !== document.body && container.tagName !== "MAIN") {
-            container.remove();
-          }
-        }
-      }
-    });
-  };
-  document.addEventListener("DOMContentLoaded", () => {
-    scrub();
-    new MutationObserver(scrub).observe(document.body, { childList: true, subtree: true });
-  });
-})();
+<script id="craftora-checkout-clean">
+
 </script>
+
+
+<style id="craftora-final-checkout-spacing">
+  fieldset.checkout-card,
+  fieldset:has(> legend.checkout-card-title) {
+    padding-top: 38px !important;
+  }
+  fieldset legend.checkout-card-title {
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    top: 16px !important;
+    margin: 10px 0 22px 0 !important;
+    padding: 8px 0 0 0 !important;
+    line-height: 1.4 !important;
+  }
+  #checkout-stock-alert:empty,
+  #checkout-alert:empty,
+  .checkout-alert:empty,
+  [role="alert"]:empty {
+    display: none !important;
+  }
+</style>
 
 </head>
 <body data-page="checkout">
@@ -159,7 +160,7 @@
           <ol class="breadcrumb-list">
             <li><a href="../index.html">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="cart.html">Cart</a></li>
+            <li><a href="cart.html">Bag</a></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">Checkout</li>
           </ol>
@@ -175,7 +176,7 @@
           <ol class="checkout-steps" aria-label="Checkout progress">
             <li class="step-item is-completed">
               <span class="step-marker" aria-hidden="true">&#10003;</span>
-              <span class="step-label">Cart</span>
+              <span class="step-label">Bag</span>
             </li>
             <li class="step-item is-active" aria-current="step">
               <span class="step-marker">2</span>
@@ -191,7 +192,7 @@
         <!-- Empty Cart State -->
         <div id="checkout-empty-state" class="checkout-empty empty-state" hidden>
           <div class="empty-icon" aria-hidden="true">&#128722;</div>
-          <h2>Your Craftora Cart Is Empty</h2>
+          <h2>Your Craftora Bag Is Empty</h2>
           <p>
             Add handmade pottery, textiles, woodwork, or copperware to your cart before
             proceeding to checkout.
@@ -401,7 +402,7 @@
             <div class="checkout-card summary-panel">
               <div class="summary-header">
                 <h2 class="checkout-card-title">Order Summary</h2>
-                <a href="cart.html" class="summary-edit-link">Edit Cart</a>
+                <a href="cart.html" class="summary-edit-link">Edit Bag</a>
               </div>
 
               <!-- Stock / Quantity Alert -->
