@@ -1,3 +1,4 @@
+<<<<<<< HEAD:about.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -396,3 +397,403 @@
   <script src="../js/about.js" defer></script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Craftora</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/about.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT STRIP ================= -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <strong>Heritage Dispatch:</strong> Complimentary insured delivery across Pakistan on orders above PKR 5,000.
+      </p>
+      <a href="marketplace.html" class="announcement-link">Browse New Arrivals &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Craftora Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L20 8.5V15.5L12 21L4 15.5V8.5L12 3Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>Craftora</span>
+      </a>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+          <li><a href="artisan-directory.html" class="nav-link">Artisans</a></li>
+          <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
+          <li><a href="help.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="header-wishlist-btn"
+          class="icon-counter-btn"
+          aria-label="View Wishlist count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="counter-label">Wishlist</span>
+          <span class="counter-badge js-wishlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="header-cart-btn"
+          class="icon-counter-btn"
+          aria-label="View Shopping Bag count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="counter-label">Bag</span>
+          <span class="counter-badge js-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="site-main">
+
+    <!-- 1. Hero Section -->
+    <section class="about-hero">
+      <div class="container about-hero-content">
+        <h1>Our Story: Handcrafted with Passion</h1>
+        <p>
+          Craftora brings together independent potters, woodworkers, weavers, and
+          traditional makers in one thoughtful marketplace. Every piece carries the
+          warmth of human hands and heritage craft.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Our Story (Two-Column Layout) -->
+    <section class="about-section reveal">
+      <div class="container story-grid">
+        <div class="story-text">
+          <h2 class="about-heading">From Local Workshops to Your Living Space</h2>
+          <p>
+            Craftora began with a simple observation: talented regional artisans
+            were creating heirloom-quality pottery, carved timber, and handloom
+            textiles, yet struggled to reach customers beyond their local bazaars.
+          </p>
+          <p>
+            We built Craftora to bridge that gap. By giving independent makers a
+            dedicated digital storefront without middlemen, we help preserve
+            centuries-old techniques while bringing authentic, small-batch goods
+            into modern homes.
+          </p>
+          <p>
+            When you choose a handmade piece on Craftora, you are not buying a
+            mass-produced object — you are supporting a workshop, a family craft,
+            and sustainable materials shaped with patience.
+          </p>
+        </div>
+
+        <div class="story-media">
+          <div class="image-frame" data-fallback-label="Artisan Pottery Studio">
+            <img
+              src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80"
+              alt="Artisan shaping wet clay on a pottery wheel in a warm studio"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Mission & Vision -->
+    <section class="about-section about-section-alt reveal">
+      <div class="container">
+        <h2 class="section-title">Mission &amp; Vision</h2>
+        <div class="mission-grid">
+          <article class="about-card">
+            <h3>Our Mission</h3>
+            <p>
+              To empower independent craftspeople across Pakistan with fair
+              pricing, transparent storytelling, and direct access to buyers who
+              appreciate genuine handmade quality.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <h3>Our Vision</h3>
+            <p>
+              A thriving craft economy where traditional pottery, woodwork,
+              textiles, and metalwork remain sustainable livelihoods for future
+              generations of makers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Our Values -->
+    <section class="about-section reveal">
+      <div class="container">
+        <h2 class="section-title">Our Values</h2>
+        <div class="values-grid">
+          <article class="about-card value-card">
+            <span class="value-icon" aria-hidden="true">&#x1F3FA;</span>
+            <h3>Authentic Makers</h3>
+            <p>
+              Every listed item is produced in small batches directly by verified
+              independent artisans and family workshops.
+            </p>
+          </article>
+
+          <article class="about-card value-card">
+            <span class="value-icon" aria-hidden="true">&#x1F33F;</span>
+            <h3>Natural Materials</h3>
+            <p>
+              We prioritize raw clay, seasoned timber, handspun cotton, brass,
+              and natural dyes with minimal environmental impact.
+            </p>
+          </article>
+
+          <article class="about-card value-card">
+            <span class="value-icon" aria-hidden="true">&#x2728;</span>
+            <h3>Timeless Design</h3>
+            <p>
+              Functional, durable pieces crafted to outlast seasonal trends and
+              age gracefully in everyday use.
+            </p>
+          </article>
+
+          <article class="about-card value-card">
+            <span class="value-icon" aria-hidden="true">&#x1F91D;</span>
+            <h3>Fair Support for Artisans</h3>
+            <p>
+              Makers set honest prices for their labor and retain the majority of
+              every sale so skills stay valued.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Numbers Strip -->
+    <section class="stats-strip reveal" aria-label="Craftora community numbers">
+      <div class="container stats-strip-grid">
+        <div class="strip-item">
+          <strong class="counter-number" data-target="6" data-suffix="+">0</strong>
+          <span class="strip-label">Artisans</span>
+        </div>
+
+        <div class="strip-item">
+          <strong id="about-product-counter" class="counter-number" data-target="12" data-suffix="+">0</strong>
+          <span class="strip-label">Products</span>
+        </div>
+
+        <div class="strip-item">
+          <strong class="counter-number" data-target="9">0</strong>
+          <span class="strip-label">Categories</span>
+        </div>
+
+        <div class="strip-item">
+          <strong class="counter-number" data-target="1200" data-suffix="+">0</strong>
+          <span class="strip-label">Happy Customers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How It Works -->
+    <section class="about-section reveal">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+          <article class="about-card step-card">
+            <span class="step-number">01</span>
+            <h3>Discover</h3>
+            <p>
+              Browse curated handmade collections across nine traditional craft
+              categories and learn the story behind each piece.
+            </p>
+          </article>
+
+          <article class="about-card step-card">
+            <span class="step-number">02</span>
+            <h3>Order</h3>
+            <p>
+              Place your order directly from the artisan's current batch with
+              clear pricing, stock availability, and craft details.
+            </p>
+          </article>
+
+          <article class="about-card step-card">
+            <span class="step-number">03</span>
+            <h3>Delivered to your door</h3>
+            <p>
+              Each item is carefully wrapped in protective packaging and shipped
+              safely from the maker's studio to your home.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Meet the Artisans Preview -->
+    <section class="about-section about-section-alt reveal">
+      <div class="container">
+        <h2 class="section-title">Meet the Artisans</h2>
+        <div class="artisans-grid">
+          <article class="about-card artisan-card">
+            <div class="artisan-photo-wrap image-frame" data-fallback-label="Amina Tariq">
+              <img
+                src="https://images.unsplash.com/photo-1590422749897-47036da0b0ff?w=600&q=80"
+                alt="Amina Tariq shaping ceramic bowls in her Multan pottery workshop"
+                loading="lazy"
+              >
+            </div>
+            <div class="artisan-info">
+              <h3>Amina Tariq</h3>
+              <p class="artisan-craft">Pottery &amp; Ceramics</p>
+              <p class="artisan-city">Multan, Punjab</p>
+              <a href="artisan-profile.html?id=a001" class="artisan-link">
+                View Profile &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="about-card artisan-card">
+            <div class="artisan-photo-wrap image-frame" data-fallback-label="Bilal Ahmed">
+              <img
+                src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80"
+                alt="Bilal Ahmed hand-carving seasoned timber in Chiniot"
+                loading="lazy"
+              >
+            </div>
+            <div class="artisan-info">
+              <h3>Bilal Ahmed</h3>
+              <p class="artisan-craft">Woodwork &amp; Carving</p>
+              <p class="artisan-city">Chiniot, Punjab</p>
+              <a href="artisan-profile.html?id=a003" class="artisan-link">
+                View Profile &rarr;
+              </a>
+            </div>
+          </article>
+
+          <article class="about-card artisan-card">
+            <div class="artisan-photo-wrap image-frame" data-fallback-label="Farah Siddiqui">
+              <img
+                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80"
+                alt="Farah Siddiqui weaving handloom cotton textiles in Hyderabad"
+                loading="lazy"
+              >
+            </div>
+            <div class="artisan-info">
+              <h3>Farah Siddiqui</h3>
+              <p class="artisan-craft">Textiles &amp; Weaving</p>
+              <p class="artisan-city">Hyderabad, Sindh</p>
+              <a href="artisan-profile.html?id=a002" class="artisan-link">
+                View Profile &rarr;
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Call to Action -->
+    <section class="about-cta reveal">
+      <div class="container about-cta-content">
+        <h2>Ready to explore?</h2>
+        <p>
+          Discover one-of-a-kind pottery, woodwork, woven textiles, and handmade
+          treasures crafted for everyday living.
+        </p>
+        <a href="marketplace.html" class="btn-primary">Explore Crafts</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-name">Craftora</a>
+          <p class="footer-text">
+            A curated marketplace celebrating authentic Pakistani handicrafts, independent maker workshops, and timeless regional artistry.
+          </p>
+          <p class="footer-disclosure">
+            <strong>AI Image Disclosure:</strong> Images on this website were generated using Gemini.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Homepage</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="artisan-directory.html">Artisan Directory</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Craft Categories</h3>
+          <ul class="footer-links">
+            <li><a href="marketplace.html?category=pottery">Multani Blue Pottery</a></li>
+            <li><a href="marketplace.html?category=textiles">Ajrak &amp; Swati Textiles</a></li>
+            <li><a href="marketplace.html?category=woodcraft">Chiniot Woodwork</a></li>
+            <li><a href="marketplace.html?category=traditional-home-decor">Copperware &amp; Lamps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Info</h3>
+          <ul class="footer-links">
+            <li><a href="help.html">Help &amp; Contact</a></li>
+            <li><a href="product-management.html">Product Management</a></li>
+            <li><span>Artisan profiles marked a001–a006 are fictional demo profiles.</span></li>
+            <li><span>Currency: Pakistani Rupee (PKR)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Craftora — SE-B Group 04 Academic Project. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Images on this website were generated using Google Antigravity</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/about.js" defer></script>
+</body>
+</html>
+>>>>>>> origin/main:pages/about.html

@@ -1,3 +1,4 @@
+<<<<<<< HEAD:product-management.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -356,3 +357,363 @@
   <script src="../js/product-management.js" defer></script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management | Craftora</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/product-management.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT STRIP ================= -->
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <strong>Heritage Dispatch:</strong> Complimentary insured delivery across Pakistan on orders above PKR 5,000.
+      </p>
+      <a href="marketplace.html" class="announcement-link">Browse New Arrivals &rarr;</a>
+    </div>
+  </div>
+
+  <!-- ================= SHARED STICKY NAVBAR ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="Craftora Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L20 8.5V15.5L12 21L4 15.5V8.5L12 3Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+        <span>Craftora</span>
+      </a>
+
+      <nav id="main-nav" class="site-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="marketplace.html" class="nav-link">Marketplace</a></li>
+          <li><a href="artisan-directory.html" class="nav-link">Artisans</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="help.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="header-wishlist-btn"
+          class="icon-counter-btn"
+          aria-label="View Wishlist count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="counter-label">Wishlist</span>
+          <span class="counter-badge js-wishlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="header-cart-btn"
+          class="icon-counter-btn"
+          aria-label="View Shopping Bag count"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="counter-label">Bag</span>
+          <span class="counter-badge js-cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="site-main">
+    <!-- 1. Page Header -->
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="page-banner-text">
+          <h1>Product Management</h1>
+          <p>
+            Manage handmade crafts, update stock quantities, and keep the Craftora
+            marketplace catalog up to date.
+          </p>
+          <p class="demo-note">
+            Demo management panel, changes are saved in your browser only.
+          </p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" id="export-products-btn" class="btn-secondary">
+            Export Products
+          </button>
+          <button type="button" id="reset-demo-btn" class="btn-secondary">
+            Reset Demo Data
+          </button>
+          <button type="button" id="add-product-btn" class="btn-primary">
+            + Add New Product
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pm-content">
+      <!-- 2. Inventory Stats Row -->
+      <section class="stats-grid" aria-label="Inventory summary">
+        <article class="stat-card">
+          <span class="stat-label">Total Products</span>
+          <strong id="stat-total-products" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total Stock Units</span>
+          <strong id="stat-total-units" class="stat-value">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Total Inventory Value</span>
+          <strong id="stat-total-value" class="stat-value">PKR 0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Low Stock Items</span>
+          <strong id="stat-low-stock" class="stat-value stat-warning">0</strong>
+        </article>
+      </section>
+
+      <!-- 3. Search, Filter & Sort Toolbar -->
+      <section class="toolbar" aria-label="Filter and sort products">
+        <div class="toolbar-field toolbar-search">
+          <label for="search-input" class="sr-only">Search by product name</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search products by name..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="toolbar-field">
+          <label for="category-filter" class="sr-only">Filter by category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="toolbar-field">
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select id="sort-select">
+            <option value="name-asc">Name (A-Z)</option>
+            <option value="recent">Recently Added</option>
+            <option value="price-asc">Price (Low-High)</option>
+            <option value="price-desc">Price (High-Low)</option>
+            <option value="stock-asc">Stock (Low-High)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- 4. Products Table -->
+      <section class="table-section" aria-label="Products inventory">
+        <div class="table-wrapper">
+          <table class="products-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Artisan</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <!-- Rows rendered dynamically by js/product-management.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No products found</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 5. Add / Edit Product Modal -->
+  <div id="product-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Add New Product</h2>
+        <button type="button" id="close-product-modal" class="modal-close" aria-label="Close product modal">&times;</button>
+      </div>
+
+      <form id="product-form" novalidate>
+        <input type="hidden" id="product-id">
+
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label for="product-name">Product Name</label>
+            <input type="text" id="product-name" placeholder="e.g., Hand-Thrown Terracotta Vase" required>
+            <span id="name-error" class="field-inline-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-group">
+            <label for="product-category">Category</label>
+            <select id="product-category" required>
+              <option value="">Select category</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="product-artisan">Artisan</label>
+            <select id="product-artisan" required>
+              <option value="">Select artisan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="product-price">Price (PKR)</label>
+            <input type="number" id="product-price" min="1" step="1" placeholder="e.g., 3500" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-stock">Stock Quantity</label>
+            <input type="number" id="product-stock" min="0" step="1" placeholder="e.g., 12" required>
+          </div>
+
+          <div class="form-group form-full">
+            <label for="product-image">Image URL</label>
+            <div class="image-input-row">
+              <input type="url" id="product-image" placeholder="https://example.com/craft.jpg" required>
+              <div class="image-preview-box">
+                <img id="image-preview" src="" alt="Product preview" hidden>
+                <span id="image-preview-placeholder">Preview</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group form-full">
+            <label for="product-description">Description</label>
+            <textarea id="product-description" rows="3" placeholder="Brief description of materials and craftsmanship..." required></textarea>
+            <span id="description-counter" class="char-counter">0 / 200 characters</span>
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-product-btn" class="btn-secondary">Cancel</button>
+          <button type="submit" id="save-product-btn" class="btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title">Delete Product</h2>
+        <button type="button" id="close-delete-modal" class="modal-close" aria-label="Close delete confirmation">&times;</button>
+      </div>
+      <p class="delete-message">Are you sure you want to delete this product?</p>
+      <p id="delete-product-name" class="delete-target"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Reset Demo Data Confirmation Modal -->
+  <div id="reset-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="reset-modal-title">Reset Demo Data</h2>
+        <button type="button" id="close-reset-modal" class="modal-close" aria-label="Close reset confirmation">&times;</button>
+      </div>
+      <p class="delete-message">
+        Are you sure you want to reset all products back to the original 12 sample items?
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-reset-btn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirm-reset-btn" class="btn-danger">Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ================= SHARED FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="../index.html" class="footer-brand-name">Craftora</a>
+          <p class="footer-text">
+            A curated marketplace celebrating authentic Pakistani handicrafts, independent maker workshops, and timeless regional artistry.
+          </p>
+          <p class="footer-disclosure">
+            <strong>AI Image Disclosure:</strong> Images on this website were generated using Gemini.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Homepage</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="artisan-directory.html">Artisan Directory</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Craft Categories</h3>
+          <ul class="footer-links">
+            <li><a href="marketplace.html?category=pottery">Multani Blue Pottery</a></li>
+            <li><a href="marketplace.html?category=textiles">Ajrak &amp; Swati Textiles</a></li>
+            <li><a href="marketplace.html?category=woodcraft">Chiniot Woodwork</a></li>
+            <li><a href="marketplace.html?category=traditional-home-decor">Copperware &amp; Lamps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Support &amp; Info</h3>
+          <ul class="footer-links">
+            <li><a href="help.html">Help &amp; Contact</a></li>
+            <li><a href="product-management.html">Product Management</a></li>
+            <li><span>Artisan profiles marked a001–a006 are fictional demo profiles.</span></li>
+            <li><span>Currency: Pakistani Rupee (PKR)</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Craftora — SE-B Group 04 Academic Project. Built with HTML5, CSS3 &amp; Vanilla JS.</p>
+        <p>Images on this website were generated using Google Antigravity</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/product-management.js" defer></script>
+</body>
+</html>
+>>>>>>> origin/main:pages/product-management.html
