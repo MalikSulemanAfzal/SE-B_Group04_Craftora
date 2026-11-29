@@ -1,21 +1,6 @@
 
 /* Craftora Guard: strip undefined/empty product entries */
-(() => {
-  try {
-    const raw = localStorage.getItem("craftora_cart");
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        const cleaned = parsed.filter(
-          (item) => item && item.productId && String(item.productId) !== "undefined" && Number(item.quantity) > 0
-        );
-        if (cleaned.length !== parsed.length) {
-          localStorage.setItem("craftora_cart", JSON.stringify(cleaned));
-        }
-      }
-    }
-  } catch (e) {}
-})();
+
 
 /* ==========================================================================
    Craftora - Member 4 Page Controller
@@ -279,8 +264,10 @@
       const resolvedItems = [];
 
       for (const entry of cart) {
-        const product = Data.getProductById(entry.productId);
-        const qty = Number(entry.quantity);
+        const pid = entry && (entry.productId || entry.id || entry.product_id);
+        if (!pid || String(pid) === "undefined") continue;
+        const product = Data.getProductById(pid);
+        const qty = Number(entry.quantity ?? entry.qty ?? 1);
 
         if (!product) {
           if (entry && entry.productId !== undefined && entry.productId !== null && String(entry.productId).trim() !== "" && String(entry.productId).toLowerCase() !== "undefined") { issues.push(`Product "${entry.productId}" is no longer available in the catalog.`); }

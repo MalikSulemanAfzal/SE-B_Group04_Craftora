@@ -117,38 +117,32 @@
   }
 </style>
 <script id="craftora-checkout-clean">
-(() => {
-  try {
-    const raw = localStorage.getItem("craftora_cart");
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        const cleaned = parsed.filter(
-          (item) => item && item.productId && String(item.productId) !== "undefined" && Number(item.quantity) > 0
-        );
-        if (cleaned.length !== parsed.length) {
-          localStorage.setItem("craftora_cart", JSON.stringify(cleaned));
-        }
-      }
-    }
-  } catch (e) {}
 
-  const hideEmptyAlerts = () => {
-    document.querySelectorAll('#checkout-stock-alert, #checkout-alert, .checkout-alert, [role="alert"]').forEach((box) => {
-      if (!box.textContent || box.textContent.trim() === "") {
-        box.style.display = "none";
-      } else {
-        box.style.display = "";
-      }
-    });
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    hideEmptyAlerts();
-    new MutationObserver(hideEmptyAlerts).observe(document.body, { childList: true, subtree: true, characterData: true });
-  });
-})();
 </script>
+
+
+<style id="craftora-final-checkout-spacing">
+  fieldset.checkout-card,
+  fieldset:has(> legend.checkout-card-title) {
+    padding-top: 32px !important;
+  }
+  fieldset legend.checkout-card-title {
+    float: none !important;
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    top: 12px !important;
+    margin: 6px 0 20px 0 !important;
+    padding: 6px 0 0 0 !important;
+    line-height: 1.4 !important;
+  }
+  #checkout-stock-alert:empty,
+  #checkout-alert:empty,
+  .checkout-alert:empty,
+  [role="alert"]:empty {
+    display: none !important;
+  }
+</style>
 
 </head>
 <body data-page="checkout">
