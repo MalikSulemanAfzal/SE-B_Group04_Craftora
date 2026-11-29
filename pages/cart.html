@@ -1240,29 +1240,29 @@
             <div class="summary-rows">
               <div class="summary-row">
                 <span>Subtotal</span>
-                <strong id="summary-subtotal">$0.00</strong>
+                <strong id="summary-subtotal">Rs. 0</strong>
               </div>
 
               <div id="summary-discount-row" class="summary-row summary-row--discount">
                 <span id="summary-discount-label">Discount</span>
-                <strong id="summary-discount">$0.00</strong>
+                <strong id="summary-discount">Rs. 0</strong>
               </div>
 
               <div class="summary-row">
                 <span>Standard Delivery</span>
-                <strong id="summary-delivery">$0.00</strong>
+                <strong id="summary-delivery">Rs. 0</strong>
               </div>
 
               <hr class="summary-divider">
 
               <div class="summary-row summary-row--total">
                 <span>Grand Total</span>
-                <strong id="summary-total">$0.00</strong>
+                <strong id="summary-total">Rs. 0</strong>
               </div>
             </div>
 
             <p class="delivery-note">
-              Standard delivery is a flat $5.00 rate on all artisan orders, packaged sustainably by each studio.
+              Standard delivery is Rs. 250 on orders below Rs. 10,000 and FREE on orders of Rs. 10,000 or more.
             </p>
 
             <!-- Summary Actions -->
@@ -1395,7 +1395,8 @@
       }
 
       function formatCurrency(amount) {
-        return `$${roundCurrency(Number(amount) || 0).toFixed(2)}`;
+        const val = Math.round(Number(amount) || 0);
+        return `Rs. ${val.toLocaleString("en-PK")}`;
       }
 
       function readStorageArray(key) {
@@ -1958,7 +1959,7 @@
           }
         } else {
           discountLabelEl.textContent = "Discount";
-          discountValueEl.textContent = "$0.00";
+          discountValueEl.textContent = "Rs. 0";
           removeDiscountBtn.hidden = true;
 
           if (state.discountMessageType === "error" && state.discountMessage) {
