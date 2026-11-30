@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="artisan-bio">${artisan.bio}</p>
         <div class="artisan-meta-row">
           <span>${artisan.experience}</span>
-          <a class="category-link-text" href="pages/artisan-directory.html#${artisan.id}">
+          <a class="category-link-text" href="pages/artisan-profile.html?id=${encodeURIComponent(artisan.id)}">
             View Profile &rarr;
           </a>
         </div>
