@@ -2748,6 +2748,12 @@
         return "\u2605".repeat(rounded) + "\u2606".repeat(Math.max(0, 5 - rounded));
       }
 
+      const state = {
+        artisan: null,
+        artisanProducts: [],
+        activeCategory: "All"
+      };
+
       function populateArtisanProfile(artisan) {
         state.artisan = artisan;
         // Filter global products strictly by artisan ID
