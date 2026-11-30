@@ -476,9 +476,12 @@
       flex-shrink: 0;
     }
 
-    .artisan-avatar svg {
+    .artisan-avatar svg,
+    .artisan-avatar img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .identity-main {
@@ -770,9 +773,11 @@
       overflow: hidden;
     }
 
-    .product-media-link svg {
+    .product-media-link svg,
+    .product-media-link img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -1487,6 +1492,9 @@
         <a href="?id=a001" class="switch-pill" data-artisan-link="a001">Amaya</a>
         <a href="?id=a002" class="switch-pill" data-artisan-link="a002">Mateo</a>
         <a href="?id=a003" class="switch-pill" data-artisan-link="a003">Kenji</a>
+        <a href="?id=a004" class="switch-pill" data-artisan-link="a004">Gulzar Needlecraft</a>
+        <a href="?id=a005" class="switch-pill" data-artisan-link="a005">Qissa Leather House</a>
+        <a href="?id=a006" class="switch-pill" data-artisan-link="a006">Rang Caravan</a>
       </div>
     </div>
   </div>
@@ -1509,9 +1517,12 @@
           <div class="invalid-suggestions">
             <span class="invalid-suggestions-label">Explore a verified Craftora artisan instead:</span>
             <div class="invalid-actions">
-              <a href="?id=a001" class="switch-pill">Zainab's Loom (a001)</a>
-              <a href="?id=a002" class="switch-pill">Kashi Studio (a002)</a>
-              <a href="?id=a003" class="switch-pill">Darakht Works (a003)</a>
+              <a href="?id=a001" class="switch-pill">Amaya Perera (a001)</a>
+              <a href="?id=a002" class="switch-pill">Mateo Morales (a002)</a>
+              <a href="?id=a003" class="switch-pill">Kenji Takahashi (a003)</a>
+              <a href="?id=a004" class="switch-pill">Gulzar Needlecraft (a004)</a>
+              <a href="?id=a005" class="switch-pill">Qissa Leather House (a005)</a>
+              <a href="?id=a006" class="switch-pill">Rang Caravan (a006)</a>
             </div>
           </div>
 
@@ -2009,6 +2020,171 @@
             { reviewer: "Saad Baig", date: "October 2026", product: "Truck-Art Painted Serving Tray", rating: 5, comment: "Sharp freehand details and a smooth sealed surface that wipes clean easily." },
             { reviewer: "Amina Nadeem", date: "August 2026", product: "Hand-Painted Decorative Tray", rating: 5, comment: "Lively colours without looking messy—looks great on a coffee table." }
           ]
+        },
+        a004: {
+          id: "a004",
+          name: "Gulzar Needlecraft",
+          initials: "GN",
+          studioName: "Hala Women's Embroidery Collective",
+          location: "Hala, Sindh",
+          speciality: "Embroidery & Needlework",
+          tagline: "Women-led Hala embroidery collective hand-stitching geometric threadwork and shisha mirror accents onto breathable cotton and raw silk.",
+          coverGradient: "linear-gradient(135deg, #1B3730 0%, #24483F 55%, #BC6848 100%)",
+          avatarImage: "../images/artisan-a004.svg",
+          avatarColors: { bg: "#EEE9DF", accent: "#BC6848", detail: "#24483F" },
+          yearsExperience: 15,
+          piecesCrafted: "1,250+",
+          rating: 4.8,
+          biography:
+            "Founded in Hala, Sindh, Gulzar Needlecraft is a women-led embroidery collective bringing together eighteen master needleworkers from three generations. Working from sunlit courtyard verandas, the guild preserves traditional Sindhi rilli and hurmuch geometric stitchwork while creating fair, flexible livelihoods for rural women artisans.",
+          craftsmanshipStory:
+            "Each cushion cover and raw silk clutch begins with unbleached handloom cotton or pure silk stretched on wooden embroidery frames. Artisans draft symmetrical patterns freehand using chalk paste before filling them with dense satin stitches, interlaced herringbone borders, and hand-tacked shisha mirrors that catch warm indoor light.",
+          experienceHighlights: [
+            { title: "15 Years Hala Needlecraft Heritage", detail: "Preserving traditional Sindhi geometric embroidery and shisha mirror work." },
+            { title: "Women-Led Cooperative of 18 Makers", detail: "Direct profit-sharing model supporting household-based craftswomen in Sindh." },
+            { title: "Natural Fibre & Silk Threadwork", detail: "Works exclusively on breathable unbleached cotton slub and handloom raw silk." }
+          ],
+          customization: {
+            available: true,
+            summary:
+              "Gulzar Needlecraft welcomes bespoke cushion sets, coordinated table accents, and bridal trousseau silk clutches in custom regional colourways.",
+            options: "Thread palette (Ivory & Terracotta, Desert Ochre & Cobalt, Emerald & Gold), mirror density, and custom cushion dimensions.",
+            leadTime: "2 to 3 weeks depending on stitch density and set size.",
+            pricingNote: "Custom cushion covers start from Rs. 2,800; studio pricing available for hospitality orders of 10+ pieces."
+          },
+          reviews: [
+            {
+              reviewer: "Sanaullah Memon",
+              date: "October 2026",
+              rating: 5,
+              product: "Embroidered Cushion Cover",
+              comment: "The geometric Sindhi stitchwork is remarkably even and crisp. The mirror accents add warmth without feeling flashy."
+            },
+            {
+              reviewer: "Ayesha Kamran",
+              date: "September 2026",
+              rating: 5,
+              product: "Embroidered Silk Clutch",
+              comment: "Carried the raw crimson silk clutch to a family dholki in Karachi and received endless compliments on the border stitching."
+            },
+            {
+              reviewer: "Zoya Qureshi",
+              date: "August 2026",
+              rating: 4.5,
+              product: "Embroidered Cushion Cover",
+              comment: "Substantial cotton fabric and rich terracotta thread tones. Looks handmade in the truest sense."
+            }
+          ]
+        },
+        a005: {
+          id: "a005",
+          name: "Qissa Leather House",
+          initials: "QL",
+          studioName: "Walled City Heritage Footwear Workshop",
+          location: "Lahore, Punjab",
+          speciality: "Leather Crafts",
+          tagline: "Heritage Lahore workshop crafting supple vegetable-tanned leather khussas and hand-tooled folios stitched with waxed cotton thread.",
+          coverGradient: "linear-gradient(135deg, #1B3730 0%, #2B4B42 55%, #7D4E3B 100%)",
+          avatarImage: "../images/artisan-a005.svg",
+          avatarColors: { bg: "#EEE9DF", accent: "#9D5236", detail: "#24483F" },
+          yearsExperience: 22,
+          piecesCrafted: "1,850+",
+          rating: 4.9,
+          biography:
+            "Tucked near Delhi Gate in Lahore's historic Walled City, Qissa Leather House has spent twenty-two years refining traditional Punjabi leathercraft. Led by master mochi craftsmen, the workshop pairs centuries-old wooden shoe lasts with supportive footbeds so classic khussas feel comfortable from the very first wear.",
+          craftsmanshipStory:
+            "Every khussa and travel folio is cut from full-grain vegetable-tanned cowhide and buffalo calf leather cured with acacia bark extracts. Instead of nails or synthetic adhesives, soles and uppers are saddle-stitched entirely by hand using heavy waxed cotton and linen thread, then finished with beeswax edge burnishing.",
+          experienceHighlights: [
+            { title: "22 Years Walled City Lineage", detail: "Over two decades of hand-lasted Lahore khussa and saddlery expertise." },
+            { title: "Zero-Nail Hand-Stitched Construction", detail: "Traditional double-thread waxed cotton stitching for flexible, durable soles." },
+            { title: "Vegetable-Tanned Full-Grain Hides", detail: "Chrome-free leather naturally conditioned to develop a rich amber patina." }
+          ],
+          customization: {
+            available: true,
+            summary:
+              "Qissa Leather House crafts custom-sized khussas (including wide fits) and blind-debossed leather travel folios for gifting and corporate editions.",
+            options: "EU 37–44 / PK 4–10 sizing, hide finish (Cognac, Chestnut, Espresso), and monogrammed brass or blind embossing.",
+            leadTime: "2 to 3 weeks for hand-lasting, stitching, and natural beeswax conditioning.",
+            pricingNote: "Custom-fit khussas start from Rs. 6,800; wedding and corporate folio batches of 8+ receive a 12% studio discount."
+          },
+          reviews: [
+            {
+              reviewer: "Hamza Tariq",
+              date: "November 2026",
+              rating: 5,
+              product: "Traditional Leather Khussa",
+              comment: "Softest leather khussa I have ever owned. Zero pinching at the heel and the waxed stitching is rock solid."
+            },
+            {
+              reviewer: "Omar Farooq",
+              date: "October 2026",
+              rating: 5,
+              product: "Hand-Tooled Leather Folio",
+              comment: "Fits my A4 notebook and tablet neatly. The vegetable-tanned leather smells authentic and the brass snap feels built to last."
+            },
+            {
+              reviewer: "Mehreen Raza",
+              date: "September 2026",
+              rating: 4.8,
+              product: "Traditional Leather Khussa",
+              comment: "Ordered EU 39 for Eid and the fit was spot on. Love the subtle embossed detailing along the toe."
+            }
+          ]
+        },
+        a006: {
+          id: "a006",
+          name: "Rang Caravan",
+          initials: "RC",
+          studioName: "Rawalpindi Folk & Truck-Art Studio",
+          location: "Rawalpindi, Punjab",
+          speciality: "Traditional Home D\u00e9cor",
+          tagline: "Rawalpindi decorative painters translating iconic Pakistani truck-art peacocks, chamakpatti, and floral borders onto home accents.",
+          coverGradient: "linear-gradient(135deg, #1B3730 0%, #24483F 50%, #A66B18 100%)",
+          avatarImage: "../images/artisan-a006.svg",
+          avatarColors: { bg: "#EEE9DF", accent: "#B99A5B", detail: "#24483F" },
+          yearsExperience: 19,
+          piecesCrafted: "1,600+",
+          rating: 4.8,
+          biography:
+            "Born in Rawalpindi's famed truck-art ateliers, Rang Caravan brings the joyful colour and narrative brushwork of Pakistan's highways into everyday living spaces. Over nineteen years, the studio has partnered with veteran ustad painters and woodworkers to translate peacock motifs, rose garlands, and geometric chamakpatti onto heirloom home d\u00e9cor.",
+          craftsmanshipStory:
+            "Every tray and keepsake box starts with seasoned mango wood sanded smooth and primed by hand. Artists outline symmetrical medallions in pencil before layering vibrant enamel pigments with fine squirrel-hair brushes, adding hand-cut metallic chamakpatti borders, and sealing the artwork under a clear food-safe lacquer.",
+          experienceHighlights: [
+            { title: "19 Years Rawalpindi Truck-Art Mastery", detail: "Trained in traditional Pirwadhai coach-painting and floral calligraphy." },
+            { title: "Hand-Cut Chamakpatti & Enamel", detail: "Combines freehand brush detailing with reflective folk-art trim." },
+            { title: "Food-Safe Lacquer Protection", detail: "Multi-coat protective seal built for everyday chai service and gifting." }
+          ],
+          customization: {
+            available: true,
+            summary:
+              "Rang Caravan creates personalised keepsake boxes, custom house-name plaques, and themed serving trays with bespoke Urdu or English lettering.",
+            options: "Colour theme (Peacock & Sunburst Yellow, Caravan Red, Midnight Chamakpatti), custom calligraphy banner, and velvet lining.",
+            leadTime: "10 to 18 days for hand-painting and lacquer curing.",
+            pricingNote: "Custom calligraphy trays start from Rs. 2,200; wedding and Eid gift box sets available in batches of 5+."
+          },
+          reviews: [
+            {
+              reviewer: "Bilal Farooq",
+              date: "November 2026",
+              rating: 5,
+              product: "Truck-Art Decorative Tray",
+              comment: "The colours pop beautifully on our chai table without looking cluttered. Smooth lacquer finish wipes clean in seconds."
+            },
+            {
+              reviewer: "Nadia Hussain",
+              date: "October 2026",
+              rating: 4.8,
+              product: "Hand-Painted Keepsake Box",
+              comment: "Bought three keepsake boxes as gifts for friends abroad. Each one had crisp brushwork and charming chamakpatti trim."
+            },
+            {
+              reviewer: "Tariq Mahmood",
+              date: "August 2026",
+              rating: 4.7,
+              product: "Truck-Art Decorative Tray",
+              comment: "Sturdy mango wood base and joyful Rawalpindi folk art. Packed securely and arrived ready to gift."
+            }
+          ]
         }
       };
 
@@ -2085,8 +2261,94 @@
           if (typeof prop !== "string") return undefined;
           return buildArtisanRecord(prop);
         },
-        has(_target, prop) {
-          return typeof prop === "string" && Boolean(buildArtisanRecord(prop));
+        {
+          id: "p303",
+          artisanId: "a003",
+          name: "Cedar Spice Mortar & Pestle",
+          category: "Kitchenware",
+          price: 44.0,
+          stock: 4,
+          description: "Turned aromatic cedar mortar paired with a balanced hardwood pestle for whole spices.",
+          motif: "mortar",
+          palette: ["#efe2d4", "#8e5c3c", "#4d311f"]
+        },
+        {
+          id: "p004",
+          artisanId: "a004",
+          name: "Embroidered Cushion Cover",
+          category: "Embroidery & Needlework",
+          price: 2400,
+          currency: "PKR",
+          stock: 12,
+          image: "../images/product-p004.png",
+          description: "Tactile cushion cover hand-embroidered in Hala with geometric heritage stitches and subtle mirror accents on breathable woven cotton.",
+          motif: "cushion",
+          palette: ["#f3e6da", "#bc6848", "#24483f"]
+        },
+        {
+          id: "p008",
+          artisanId: "a004",
+          name: "Embroidered Silk Clutch",
+          category: "Cultural Accessories",
+          price: 2900,
+          currency: "PKR",
+          stock: 9,
+          image: "../images/product-p008.png",
+          description: "Elegant evening clutch purse adorned with traditional Sindhi border stitching, lined with smooth cotton and fitted with a concealed magnetic snap.",
+          motif: "clutch",
+          palette: ["#f4e5e1", "#9d5236", "#24483f"]
+        },
+        {
+          id: "p005",
+          artisanId: "a005",
+          name: "Traditional Leather Khussa",
+          category: "Leather Crafts",
+          price: 6500,
+          currency: "PKR",
+          stock: 5,
+          image: "../images/product-p005.png",
+          description: "Supple hand-lasted Lahore leather khussa stitched with zero nails or synthetic glue, finished with fine tilla-inspired embossed detailing.",
+          motif: "khussa",
+          palette: ["#efe3d5", "#8a5233", "#4b2c1a"]
+        },
+        {
+          id: "p012",
+          artisanId: "a005",
+          name: "Hand-Tooled Leather Folio",
+          category: "Leather Crafts",
+          price: 4800,
+          currency: "PKR",
+          stock: 6,
+          image: "../images/product-p012.png",
+          description: "Executive travel folio hand-cut, burnished, and saddle-stitched with heavy waxed linen thread in Lahore's historic Walled City workshop.",
+          motif: "folio",
+          palette: ["#ede0d1", "#7a492b", "#3d2415"]
+        },
+        {
+          id: "p006",
+          artisanId: "a006",
+          name: "Truck-Art Decorative Tray",
+          category: "Traditional Home D\u00e9cor",
+          price: 1850,
+          currency: "PKR",
+          stock: 14,
+          image: "../images/product-p006.png",
+          description: "Vibrant hand-painted serving and centrepiece tray by Rawalpindi truck artists, sealed with a durable food-safe protective finish.",
+          motif: "tray",
+          palette: ["#f7ebd4", "#c97a2b", "#24483f"]
+        },
+        {
+          id: "p009",
+          artisanId: "a006",
+          name: "Hand-Painted Keepsake Box",
+          category: "Handmade Gifts",
+          price: 1600,
+          currency: "PKR",
+          stock: 11,
+          image: "../images/product-p009.png",
+          description: "A cherished gift piece painted with joyful folk floral motifs and brilliant yellow chamakpatti lining, perfect for rings, trinkets, or tea bags.",
+          motif: "keepsake",
+          palette: ["#f4e8d2", "#bc6848", "#24483f"]
         }
       });
 
@@ -2139,8 +2401,11 @@
         }
       });
 
-      function formatCurrency(amount) {
-        return `PKR ${Number(amount).toLocaleString("en-PK")}`;
+      function formatCurrency(amount, currency) {
+        if (currency === "PKR") {
+          return `Rs. ${Math.round(Number(amount) || 0).toLocaleString("en-PK")}`;
+        }
+        return `$${Number(amount).toFixed(2)}`;
       }
 
       /* ======================================================================
@@ -2225,6 +2490,26 @@
             <path d="M68 78 L152 78 L138 128 L82 128 Z" fill="${primary}"/>
             <ellipse cx="110" cy="78" rx="42" ry="10" fill="${dark}"/>
             <rect x="122" y="42" width="14" height="44" rx="7" fill="${dark}" transform="rotate(24 122 42)"/>
+          `,
+          clutch: `
+            <rect x="52" y="58" width="116" height="66" rx="10" fill="${primary}"/>
+            <polygon points="52,66 110,104 168,66 168,58 52,58" fill="${dark}"/>
+            <circle cx="110" cy="100" r="6" fill="${bg}"/>
+          `,
+          khussa: `
+            <path d="M48 106 C60 120, 148 122, 174 88 C164 80, 154 90, 134 94 C106 98, 92 78, 72 80 C56 82, 46 94, 48 106 Z" fill="${primary}"/>
+            <path d="M52 110 C68 122, 144 122, 168 96" fill="none" stroke="${dark}" stroke-width="5" stroke-linecap="round"/>
+          `,
+          folio: `
+            <rect x="58" y="42" width="104" height="88" rx="8" fill="${primary}"/>
+            <rect x="64" y="42" width="14" height="88" rx="4" fill="${dark}"/>
+            <rect x="142" y="78" width="24" height="16" rx="4" fill="${dark}"/>
+            <circle cx="154" cy="86" r="3" fill="${bg}"/>
+          `,
+          keepsake: `
+            <rect x="62" y="64" width="96" height="58" rx="6" fill="${primary}"/>
+            <rect x="56" y="52" width="108" height="16" rx="5" fill="${dark}"/>
+            <circle cx="110" cy="92" r="10" fill="${bg}" opacity="0.85"/>
           `
         };
 
@@ -2456,7 +2741,19 @@
           mediaLink.href = detailUrl;
           mediaLink.className = "product-media-link";
           mediaLink.setAttribute("aria-label", `View details for ${product.name}`);
-          mediaLink.innerHTML = createProductArtworkSvg(product);
+          if (product.image) {
+            const img = document.createElement("img");
+            img.src = product.image;
+            img.alt = product.name;
+            img.loading = "lazy";
+            img.addEventListener("error", () => {
+              img.remove();
+              mediaLink.insertAdjacentHTML("afterbegin", createProductArtworkSvg(product));
+            });
+            mediaLink.appendChild(img);
+          } else {
+            mediaLink.innerHTML = createProductArtworkSvg(product);
+          }
 
           const categoryTag = document.createElement("span");
           categoryTag.className = "product-category-tag";
@@ -2483,7 +2780,7 @@
 
           const priceEl = document.createElement("span");
           priceEl.className = "product-price";
-          priceEl.textContent = formatCurrency(product.price);
+          priceEl.textContent = formatCurrency(product.price, product.currency);
 
           const stockEl = document.createElement("span");
           stockEl.className = `product-stock${inStock ? "" : " out"}`;
@@ -2561,7 +2858,19 @@
         document.getElementById("artisan-cover-tagline").textContent = artisan.tagline;
 
         // Identity section
-        document.getElementById("artisan-avatar").innerHTML = createArtisanAvatarSvg(artisan);
+        const avatarEl = document.getElementById("artisan-avatar");
+        avatarEl.innerHTML = "";
+        if (artisan.avatarImage) {
+          const avatarImg = document.createElement("img");
+          avatarImg.src = artisan.avatarImage;
+          avatarImg.alt = artisan.name;
+          avatarImg.addEventListener("error", () => {
+            avatarEl.innerHTML = createArtisanAvatarSvg(artisan);
+          });
+          avatarEl.appendChild(avatarImg);
+        } else {
+          avatarEl.innerHTML = createArtisanAvatarSvg(artisan);
+        }
         document.getElementById("artisan-name").textContent = artisan.name;
         document.getElementById("artisan-speciality").textContent = artisan.speciality;
         document.getElementById("artisan-location").textContent = artisan.location;
@@ -2651,7 +2960,7 @@
         state.artisanProducts.forEach((product) => {
           const option = document.createElement("option");
           option.value = product.name;
-          option.textContent = `${product.name} (${formatCurrency(product.price)})`;
+          option.textContent = `${product.name} (${formatCurrency(product.price, product.currency)})`;
           productSelect.appendChild(option);
         });
 
