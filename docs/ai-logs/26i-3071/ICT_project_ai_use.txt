@@ -1,0 +1,196 @@
+ICT Project - AI Use Log (Craftora)
+===================================
+Source: ICT_project_ai_use.docx
+Tool: Antigravity CLI (model shown in UI: Gemini 4 Hydrogen, High)
+Project: SE-B_Group04_Craftora
+Note: Transcribed from screenshots. Account email in the CLI header was omitted.
+
+======================================================================
+ENTRY 1: cart.html
+Caption: To generate code for cart.html
+======================================================================
+
+[USER PROMPT]
+Edit cart.html to include the following feature:
+- Breadcrumb navigation.
+- Shopping cart heading.
+- Cart item list.
+- Product image.
+- Product name.
+- Artisan information.
+- Unit price.
+- Selected variant.
+- Quantity selector.
+- Remove button.
+- Cart subtotal.
+- Delivery charges.
+- Discount code field.
+- Discount information.
+- Grand total.
+- Continue Shopping button.
+- Proceed to Checkout button.
+- Empty-cart message.
+and Implement the following features in javascript:
+- Retrieve cart products from localStorage.
+- Display stored cart products.
+- Update quantities.
+- Remove individual cart items.
+- Correctly handle separate variants of the same product.
+- Calculate individual line totals.
+- Calculate cart subtotal.
+- Apply the CRAFT10 discount.
+- Calculate standard delivery.
+- Calculate final total.
+- Update cart count.
+- Navigate to checkout.
+- Display empty-cart state.
+
+[AGENT ACTIVITY]
+  - Thought for 1m 39s (Initial assumption about uniform variant naming holds risks because distinct fields might conflate disparate options during aggre...)
+  - Ran (Get-ChildItem -Recurse -Depth 2 .. | Select-Object FullName) failed
+  - Explored 1 file (cart.html)
+  - ... 12 more actions (8 reads, 1 edit, 3 commands: 2 failed) ...
+  - Edited 1 file (cart.html)
+  - Explored 1 file (cart.html) (ctrl+o to expand)
+
+[AGENT RESPONSE]
+Implemented the Craftora shopping cart page and its interactive JavaScript functionality in cart.html.
+
+HTML STRUCTURE & UI FEATURES
+  * Navigation & Heading: Shared site header with live wishlist/cart badges (#nav-wishlist-count, #nav-cart-count), breadcrumb navigation (Home / Products / Shopping Cart) at cart.html:771-782, and the Shopping Cart heading with live item count subtitle and Continue Shopping CTA at cart.html:789-797.
+  * Empty-Cart State: #empty-cart-state card with empty-cart message, Continue Shopping link to products.html, and featured artisan link at cart.html:799-817.
+  * Cart Item List & Item Cards: #cart-items-list displaying each item's product image (<img> with inline Craftora SVG fallback artwork), product name, artisan information (name, studio, and location when available), unit price, selected variant pill, quantity selector (-, numeric input, +), line total, and Remove button (buildCartItemElement at cart.html:1361-1504).
+  * Order Summary: Discount code form (#discount-code-input & Apply button), discount information box (#discount-info-box + Remove button), cart subtotal (#summary-subtotal), discount row (#summary-discount), standard delivery charges (#summary-delivery), grand total (#summary-total), Proceed to Checkout button (#proceed-checkout-btn), and Continue Shopping link at cart.html:832-892.
+
+JAVASCRIPT BEHAVIOR
+  * LocalStorage Cart Retrieval & Variant Handling: retrieveCartFromStorage() reads craftora_cart, normalizes prices/quantities, enriches missing artisan/artwork metadata from the Craftora catalog, and keys each entry by composite (id, variant) via getItemCompositeKey() so different variants of the same product remain distinct items (cart.html:1029-1137).
+  * Quantities, Removal & Cart Count: updateItemQuantity(), removeCartItem(), and updateHeaderCounts() update localStorage, re-render item rows and totals, show toast notifications, toggle the empty-cart state when empty, and sync #nav-cart-count (cart.html:1229-1294).
+  * Totals & CRAFT10 Discount: calculateLineTotal(), calculateSubtotal(), calculateDiscount() (10% off subtotal for CRAFT10, persisted in craftora_discount_code), calculateStandardDelivery() ($5.00 flat standard delivery when cart is non-empty, $0.00 when empty), and calculateOrderTotals() compute all displayed values (cart.html:1167-1199).
+  * Checkout Navigation: navigateToCheckout() verifies the cart is non-empty, saves craftora_checkout_summary to localStorage, and navigates to checkout.html (cart.html:1337-1356).
+
+VERIFICATION NOTE
+  * Verified HTML structure and JavaScript logic by reading the completed cart.html against artisan-profile.html and ~/Downloads/GitHub/SE-B_Group04_Craftora/css/style.css. Automated CLI syntax/DOM execution (node / python) was not available in this environment, so live browser testing of cart.html with populated craftora_cart entries is recommended.
+
+
+======================================================================
+ENTRY 2: wishlist.html
+Caption: To generate code for wishlist.html
+======================================================================
+
+[USER PROMPT]
+Edit wishlist.html to include the following features:
+- Wishlist heading.
+- Wishlist introduction.
+- Saved product grid.
+- Product images.
+- Product names.
+- Product prices.
+- Artisan information.
+- Product availability.
+- Remove from Wishlist button.
+- Add to Cart button.
+- Empty-wishlist message
+and implement the following features in javascript:
+- Retrieve wishlist data from localStorage.
+- Display saved products dynamically.
+- Remove individual products.
+- Add wishlist products to cart.
+- Navigate to product details.
+- Update wishlist counts.
+- Update cart counts.
+- Handle unavailable products.
+- Display an empty-wishlist state.
+Other Requirements
+Wishlist information must remain saved after page refresh.
+Removing a product from the wishlist must immediately update the interface and header counter.
+
+[AGENT ACTIVITY]
+  - Thought for 1m 9s (Wishlist removal relies on index matching combined with fallback identifier checks. Filtering logic must safely handle mixed data...)
+  - Edited 1 file (wishlist.html)
+  - Explored 1 file (wishlist.html) (ctrl+o to expand)
+
+[AGENT RESPONSE]
+Implemented the Craftora wishlist page and its interactive JavaScript functionality in wishlist.html.
+
+HTML STRUCTURE & UI FEATURES
+  * Header, Breadcrumb & Intro: Shared site header with live #nav-wishlist-count and #nav-cart-count badges, breadcrumb navigation (Home / Products / Wishlist), Wishlist heading (#wishlist-heading), Wishlist introduction (#wishlist-intro), and live #wishlist-count-pill indicator at wishlist.html:533-601.
+  * Saved Product Grid: #wishlist-grid container at wishlist.html:622 dynamically populated with cards containing product image (<img> with inline Craftora SVG fallback artwork), product name, artisan information (maker name linked to artisan-profile.html, studio name, and location), product price, product availability badge, Add to Cart button, Remove from Wishlist button, and View Product Details link (buildWishlistCard() at wishlist.html:1194-1319).
+  * Empty-Wishlist Message: #empty-wishlist-state card displayed when no items are saved, with links to products.html and featured artisans at wishlist.html:603-619.
+
+JAVASCRIPT BEHAVIOR
+  * LocalStorage Persistence & Retrieval: retrieveWishlistFromStorage() reads craftora_wishlist (supporting both product objects saved by artisan-profile.html and plain product ID strings), enriches catalog metadata, and preserves saved items across page refreshes (wishlist.html:922-998).
+  * Unavailable Product Handling: resolveAvailability() detects stock <= 0, available === false, inStock === false, isAvailable === false, status (out of stock, unavailable, discontinued), or unknown plain-ID items, displays an unavailable badge and notice, disables Add to Cart, and blocks adding unavailable items in addWishlistProductToCart() (wishlist.html:839-920, wishlist.html:1134-1138).
+  * Remove, Add to Cart, Product Details & Live Counters:
+  - removeFromWishlist() updates craftora_wishlist in localStorage, immediately re-renders the grid (or empty-wishlist state), and updates #nav-wishlist-count and #wishlist-count-pill (wishlist.html:1113-1132).
+  - addWishlistProductToCart() adds available items (respecting (id, variant) keys and stock limits) to craftora_cart and immediately updates #nav-cart-count via updateCartCount() (wishlist.html:1134-1189).
+  - Clicking a product image, product name, or View Product Details stores craftora_selected_product via rememberSelectedProduct() and navigates to product-detail.html (wishlist.html:1085-1111).
+
+VERIFICATION NOTE
+  * Verified markup, CSS, and JavaScript implementation by reading wishlist.html and checking compatibility with artisan-profile.html and cart.html. Browser runtime testing is recommended since CLI JS/HTML runtimes were unavailable in the sandbox.
+
+
+======================================================================
+ENTRY 3: artisan-profile.html
+Caption: Edited artisan profile.html to display only artisans associated products and for inquiry form to no longer claim a message was sent
+User's note: I also used a similar prompt for artisan-profile.html (the initial build) but lost the screenshot for that prompt and result.
+======================================================================
+
+[USER PROMPT]
+Edit artisan-profile.html so that The inquiry form must not claim that an actual message was sent and Each artisan profile must display only products associated with that artisan.
+
+[AGENT ACTIVITY]
+  - Thought for 34.9s (Button text misleads users by claiming a message transmission occurs upon clicking. Changing the label to reflect drafting an inqu...)
+  - Explored 1 file (artisan-profile.html)
+  - Ran (Get-ChildItem -Path "C:\Users\aykha\Downloads\GitHub\SE-B_Group04_Craftora" -Recurse -Depth 2 | Select-Object FullName) failed
+  - ... 19 more actions (7 reads, 10 edits, 2 commands: 1 failed) ...
+  - Explored 1 file (artisan-profile.html)
+  - Ran (Select-String -Path "C:\Users\aykha\Downloads\GitHub\SE-B_Group04_Craftora\pages\artisan-profile.html" -Pattern "send|sent|...) (ctrl+o to expand)
+
+[AGENT RESPONSE]
+Updated artisan-profile.html to address both requirements:
+
+1. INQUIRY FORM NO LONGER CLAIMS A MESSAGE WAS SENT
+  * Updated the profile CTA link (artisan-profile.html:1161-1164) from Send Inquiry to Draft Inquiry, the form heading/subtitle (artisan-profile.html:1265-1269) to explain that the static demo validates and saves drafts locally without sending an actual message, and the submit button (artisan-profile.html:1348) to Save Inquiry.
+  * Updated renderConfirmationSuccess and renderConfirmationError (artisan-profile.html:2337-2399) so confirmation banners and toast notifications state that the inquiry was saved locally in browser localStorage and no message or email was actually sent (including a Delivery Status: Saved locally in browser (not sent) row and status: "saved_locally_not_sent" on the stored record, plus a writeStorage failure check at artisan-profile.html:2459-2462).
+
+2. EACH ARTISAN PROFILE DISPLAYS ONLY THAT ARTISAN'S ASSOCIATED PRODUCTS
+  * Added getProductsForArtisan(artisanId) (artisan-profile.html:1857-1863) to strictly filter PRODUCTS by normalized product.artisanId.
+  * Enforced state.artisan ownership checks in toggleWishlist, addToCart, renderCategoryFilters, renderProductCollection, and populateArtisanProfile (artisan-profile.html:1865-2125), and cleared product/filter/review/dropdown state inside showInvalidArtisanState (artisan-profile.html:2239-2259).
+
+VERIFICATION
+  * Verified via Select-String across artisan-profile.html that no remaining UI copy claims an inquiry message was sent (git and node were not available in the terminal environment, so browser runtime execution was not automated).
+
+
+======================================================================
+ENTRY 4: artisan-profile.html, cart.html, wishlist.html
+Caption: Edited my files to make them visually consistent with other pages.
+======================================================================
+
+[USER PROMPT]
+Edit artisan-profil.html, cart.html and wishlist.html to be more visually similar to the other pages in the folder and index.html
+
+[AGENT ACTIVITY]
+  - Thought for 2m 20s (Dead links for removed pages require validation across template files. Font imports, stylesheet dependencies, script references,...)
+  - Ran 5 commands (+2 · git -C .. diff --stat pages/ · git -C .. show HEAD:index.html | head -n 120 · git -C .. show HEAD:index.html | tail -n +121)
+  - Explored 3 files (marketplace.html, artisan-directory.html, checkout.html)
+  - ... 55 more actions (18 reads, 20 edits, 17 commands) ...
+  - Edited 2 files (cart.html, wishlist.html)
+  - Ran 2 commands (for f in artisan-pro...: failed · python3 - <<'PY' fro...) (ctrl+o to expand)
+
+[AGENT RESPONSE]
+Updated artisan-profile.html, cart.html, and wishlist.html to match Craftora's visual design system used in index.html, marketplace.html, and product-details.html:
+
+VISUAL & LAYOUT UPDATES (ALL 3 PAGES)
+  * Theme Tokens & Typography: Loaded Google Fonts (Playfair Display and DM Sans) and applied Craftora's official Warm Ivory (#F7F4ED), Forest Green (#24483F), Muted Teal (#38665C), Burnt Terracotta (#BC6848), Muted Gold (#B99A5B), Beige (#EEE9DF), and White (#FFFFFF) palette over the dark base defaults in ../css/style.css.
+  * Announcement Strip & Sticky Header: Added the Forest Green .announcement-bar and replaced the old dark header with the sticky translucent white .site-header featuring the hexagonal .brand-mark logo, centered navigation (Home, Marketplace, Artisans, Our Story, Journal), mobile .nav-toggle, and rounded .icon-counter-btn pills for Wishlist and Bag.
+  * Shared 4-Column Footer: Replaced the single-row dark footer with the 4-column Forest Green .site-footer (Explore, Craft Categories, Demo Info, AI image disclosure, and .footer-bottom).
+  * Breadcrumbs, Cards & Buttons: Styled .breadcrumb-nav / .breadcrumb-bar on the Warm Ivory canvas, updated .btn-primary / .btn-secondary / card borders / shadows / hover lift and focus states to match the rest of the site, and updated Forest Green / Terracotta / Gold cover gradients in artisan-profile.html.
+
+NAVIGATION & DATA COMPATIBILITY FIXES
+  * Replaced broken links (products.html, about.html, contact.html, product-detail.html) with marketplace.html, artisan-directory.html, product-details.html, and ../index.html section anchors.
+  * Included ../js/data.js before ../js/main.js, synced .js-wishlist-count and .js-cart-count header badges alongside #nav-wishlist-count / #nav-cart-count, and added window.CraftoraData fallback lookup in cart.html and wishlist.html so items added from index.html or marketplace.html also resolve.
+
+VERIFICATION
+  * Verified via grep that all three files have zero remaining links to products.html, about.html, contact.html, or product-detail.html, and contain the announcement bar, Playfair Display font, #24483F palette tokens, data.js, and footer-grid.
+  * Verified with Python's html.parser that HTML tags are balanced across all three edited files. (node was not installed in the environment, so inline JS was not checked with node --check and browser rendering was not executed.)
+
