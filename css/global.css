@@ -208,3 +208,128 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Global Mobile Responsive Overrides (<= 768px)
+   ========================================================================== */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .container, main, section {
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Collapse all 3-col / 4-col product, artisan, category & feature grids to 1 column */
+  .products-grid,
+  .product-grid,
+  .marketplace-grid,
+  .artisan-grid,
+  .artisans-grid,
+  .directory-grid,
+  .categories-grid,
+  .featured-grid,
+  .cards-grid,
+  .grid-3,
+  .grid-4 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Ensure cards and action buttons never clip horizontally */
+  .product-card,
+  .artisan-card,
+  .category-card,
+  .checkout-card,
+  .summary-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .product-card-actions,
+  .card-actions,
+  .artisan-card-footer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .product-card-actions > *,
+  .card-actions > * {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* Clean mobile header wrapping */
+  header .header-inner,
+  header nav,
+  .main-nav {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile Wishlist Heart Badge Fix (Top-Right Corner on Product Image)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .product-card,
+  [class*="product-card"] {
+    position: relative !important;
+  }
+
+  .product-card .wishlist-btn,
+  .product-card [class*="wishlist"],
+  .product-card button[aria-label*="wishlist" i],
+  .product-card button[aria-label*="favorite" i],
+  .product-card button[aria-label*="heart" i],
+  [class*="product-card"] .wishlist-btn,
+  [class*="product-card"] [class*="wishlist"],
+  [class*="product-card"] button[aria-label*="wishlist" i],
+  [class*="product-card"] button[aria-label*="favorite" i],
+  [class*="product-card"] button[aria-label*="heart" i] {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 34px !important;
+    z-index: 5 !important;
+  }
+
+  .product-card [class*="wishlist"] *,
+  .product-card button[aria-label*="wishlist" i] *,
+  .product-card button[aria-label*="favorite" i] *,
+  [class*="product-card"] [class*="wishlist"] *,
+  [class*="product-card"] button[aria-label*="wishlist" i] *,
+  [class*="product-card"] button[aria-label*="favorite" i] * {
+    width: auto !important;
+    max-width: 18px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    line-height: 1 !important;
+    font-size: 15px !important;
+  }
+}

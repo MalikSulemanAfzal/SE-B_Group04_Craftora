@@ -432,3 +432,81 @@ document.addEventListener("click", (e) => {
     });
   });
 })();
+
+/* Craftora Mobile Responsive Fix (<= 768px) */
+(() => {
+  const style = document.createElement("style");
+  style.id = "craftora-mobile-responsive-fix";
+  style.textContent = `
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    @media (max-width: 768px) {
+      .products-grid,
+      .product-grid,
+      .marketplace-grid,
+      .artisan-grid,
+      .artisans-grid,
+      .directory-grid,
+      .categories-grid,
+      .featured-grid,
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+
+      .product-card,
+      .artisan-card,
+      .product-card-media,
+      .product-media {
+        position: relative !important;
+      }
+
+      button.wishlist-btn,
+      .wishlist-btn,
+      [data-wishlist-id] {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        left: auto !important;
+        bottom: auto !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: none !important;
+        z-index: 6 !important;
+        line-height: 1 !important;
+        font-size: 16px !important;
+      }
+
+      .product-card-actions,
+      .card-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+
+      .product-card-actions > button:not(.wishlist-btn),
+      .product-card-actions > a:not(.wishlist-btn),
+      .card-actions > button:not(.wishlist-btn),
+      .card-actions > a:not(.wishlist-btn) {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+      }
+    }
+  `;
+  if (!document.getElementById("craftora-mobile-responsive-fix")) {
+    document.head.appendChild(style);
+  }
+})();
